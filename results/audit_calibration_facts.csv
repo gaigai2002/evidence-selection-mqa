@@ -1,0 +1,439 @@
+qid,type,budget,method,fact,cited_or_kept,strong,weak
+5a7558425542992db9473647,bridge,100,summ,China Airlines#0,True,True,True
+5a7558425542992db9473647,bridge,100,summ,China Airlines#5,True,True,False
+5a7558425542992db9473647,bridge,100,summ,Mandarin Airlines#3,True,True,True
+5a7558425542992db9473647,bridge,100,lr_mmr,China Airlines#0,True,True,True
+5a7558425542992db9473647,bridge,100,lr_mmr,China Airlines#5,False,False,False
+5a7558425542992db9473647,bridge,100,lr_mmr,Mandarin Airlines#3,True,True,True
+5a8bb29b554299240d9c2089,bridge,100,summ,George Raft#0,True,True,True
+5a8bb29b554299240d9c2089,bridge,100,summ,Johnny Angel#1,True,True,True
+5a8bb29b554299240d9c2089,bridge,100,lr_mmr,George Raft#0,False,True,False
+5a8bb29b554299240d9c2089,bridge,100,lr_mmr,Johnny Angel#1,True,True,True
+5ae628fd5542995703ce8b33,bridge,100,summ,Churro#0,True,True,True
+5ae628fd5542995703ce8b33,bridge,100,summ,Churro#1,True,True,True
+5ae628fd5542995703ce8b33,bridge,100,summ,Cinnamon sugar#0,False,False,False
+5ae628fd5542995703ce8b33,bridge,100,summ,Cinnamon sugar#1,True,True,True
+5ae628fd5542995703ce8b33,bridge,100,lr_mmr,Churro#0,True,True,True
+5ae628fd5542995703ce8b33,bridge,100,lr_mmr,Churro#1,False,False,False
+5ae628fd5542995703ce8b33,bridge,100,lr_mmr,Cinnamon sugar#0,True,True,True
+5ae628fd5542995703ce8b33,bridge,100,lr_mmr,Cinnamon sugar#1,False,False,False
+5a7ca55b55429907fabeefe0,bridge,100,summ,Ben Bahan#0,True,True,True
+5a7ca55b55429907fabeefe0,bridge,100,summ,Gallaudet University#0,True,True,True
+5a7ca55b55429907fabeefe0,bridge,100,lr_mmr,Ben Bahan#0,True,True,True
+5a7ca55b55429907fabeefe0,bridge,100,lr_mmr,Gallaudet University#0,False,False,False
+5abda2b755429933744ab80f,bridge,100,summ,Hermann Göring#1,True,True,True
+5abda2b755429933744ab80f,bridge,100,summ,World War I#0,True,True,True
+5abda2b755429933744ab80f,bridge,100,lr_mmr,Hermann Göring#1,True,True,True
+5abda2b755429933744ab80f,bridge,100,lr_mmr,World War I#0,False,False,False
+5ab3ec51554299753aec59f1,bridge,100,summ,Merck &amp; Co.#0,False,True,True
+5ab3ec51554299753aec59f1,bridge,100,summ,Sachin H. Jain#1,True,True,True
+5ab3ec51554299753aec59f1,bridge,100,lr_mmr,Merck &amp; Co.#0,False,False,False
+5ab3ec51554299753aec59f1,bridge,100,lr_mmr,Sachin H. Jain#1,False,False,False
+5ae791245542997b22f6a7a3,bridge,100,summ,Nikhil Nanda#1,True,True,True
+5ae791245542997b22f6a7a3,bridge,100,summ,Ritu Nanda#0,True,True,True
+5ae791245542997b22f6a7a3,bridge,100,lr_mmr,Nikhil Nanda#1,False,False,False
+5ae791245542997b22f6a7a3,bridge,100,lr_mmr,Ritu Nanda#0,True,True,True
+5a739b1955429978a71e9044,bridge,100,summ,Canning#1,True,True,True
+5a739b1955429978a71e9044,bridge,100,summ,Crown Holdings#3,True,True,True
+5a739b1955429978a71e9044,bridge,100,lr_mmr,Canning#1,True,True,True
+5a739b1955429978a71e9044,bridge,100,lr_mmr,Crown Holdings#3,False,False,False
+5ac31602554299741d48a1bf,bridge,100,summ,Jennifer Taylor (actress)#1,True,True,True
+5ac31602554299741d48a1bf,bridge,100,summ,Zombie Night (2013 film)#0,True,True,True
+5ac31602554299741d48a1bf,bridge,100,lr_mmr,Jennifer Taylor (actress)#1,True,True,True
+5ac31602554299741d48a1bf,bridge,100,lr_mmr,Zombie Night (2013 film)#0,False,False,False
+5a84e61b5542997b5ce3ff86,bridge,100,summ,At Long Last Leave#0,True,True,True
+5a84e61b5542997b5ce3ff86,bridge,100,summ,The Simpsons (season 23)#2,True,True,True
+5a84e61b5542997b5ce3ff86,bridge,100,lr_mmr,At Long Last Leave#0,True,True,True
+5a84e61b5542997b5ce3ff86,bridge,100,lr_mmr,The Simpsons (season 23)#2,True,True,True
+5ac12275554299012d1db6a3,bridge,100,summ,Charlie Rowe#1,True,True,True
+5ac12275554299012d1db6a3,bridge,100,summ,The Golden Compass (film)#0,True,True,True
+5ac12275554299012d1db6a3,bridge,100,lr_mmr,Charlie Rowe#1,False,True,False
+5ac12275554299012d1db6a3,bridge,100,lr_mmr,The Golden Compass (film)#0,True,True,True
+5a77c4fe55429967ab10527b,bridge,100,summ,Oops (Oh My)#0,False,False,False
+5a77c4fe55429967ab10527b,bridge,100,summ,Oops (Oh My)#3,True,True,True
+5a77c4fe55429967ab10527b,bridge,100,summ,Remix#0,True,True,True
+5a77c4fe55429967ab10527b,bridge,100,lr_mmr,Oops (Oh My)#0,False,False,False
+5a77c4fe55429967ab10527b,bridge,100,lr_mmr,Oops (Oh My)#3,True,True,True
+5a77c4fe55429967ab10527b,bridge,100,lr_mmr,Remix#0,False,False,False
+5a75495a5542996c70cfaed8,bridge,100,summ,2005 Major League Baseball season#0,False,True,True
+5a75495a5542996c70cfaed8,bridge,100,summ,2005 Major League Baseball season#1,True,True,True
+5a75495a5542996c70cfaed8,bridge,100,summ,Rafael Palmeiro#0,True,True,True
+5a75495a5542996c70cfaed8,bridge,100,lr_mmr,2005 Major League Baseball season#0,False,False,False
+5a75495a5542996c70cfaed8,bridge,100,lr_mmr,2005 Major League Baseball season#1,True,True,True
+5a75495a5542996c70cfaed8,bridge,100,lr_mmr,Rafael Palmeiro#0,False,False,False
+5ab288a05542993be8fa993b,bridge,100,summ,RAF Mount Pleasant#0,True,True,True
+5ab288a05542993be8fa993b,bridge,100,summ,RAF Mount Pleasant#2,False,False,False
+5ab288a05542993be8fa993b,bridge,100,summ,"Stanley, Falkland Islands#2",True,True,True
+5ab288a05542993be8fa993b,bridge,100,lr_mmr,RAF Mount Pleasant#0,False,False,False
+5ab288a05542993be8fa993b,bridge,100,lr_mmr,RAF Mount Pleasant#2,False,False,False
+5ab288a05542993be8fa993b,bridge,100,lr_mmr,"Stanley, Falkland Islands#2",False,False,False
+5a776f8555429972597f1534,bridge,100,summ,Greg Hertz#0,False,False,False
+5a776f8555429972597f1534,bridge,100,summ,Greg Hertz#1,True,True,True
+5a776f8555429972597f1534,bridge,100,summ,"Polson, Montana#0",False,False,False
+5a776f8555429972597f1534,bridge,100,summ,"Polson, Montana#1",True,True,True
+5a776f8555429972597f1534,bridge,100,lr_mmr,Greg Hertz#0,False,False,False
+5a776f8555429972597f1534,bridge,100,lr_mmr,Greg Hertz#1,False,False,False
+5a776f8555429972597f1534,bridge,100,lr_mmr,"Polson, Montana#0",False,False,False
+5a776f8555429972597f1534,bridge,100,lr_mmr,"Polson, Montana#1",True,True,True
+5ae0fe4e554299422ee995a9,bridge,100,summ,Eat to Live#0,True,True,True
+5ae0fe4e554299422ee995a9,bridge,100,summ,Joel Fuhrman#0,True,True,True
+5ae0fe4e554299422ee995a9,bridge,100,lr_mmr,Eat to Live#0,False,False,False
+5ae0fe4e554299422ee995a9,bridge,100,lr_mmr,Joel Fuhrman#0,True,True,True
+5adf58f15542993a75d264d2,bridge,100,summ,Ade Edmondson#2,True,True,True
+5adf58f15542993a75d264d2,bridge,100,summ,Bad News (band)#0,False,False,False
+5adf58f15542993a75d264d2,bridge,100,summ,Bad News (band)#1,False,False,False
+5adf58f15542993a75d264d2,bridge,100,lr_mmr,Ade Edmondson#2,False,False,False
+5adf58f15542993a75d264d2,bridge,100,lr_mmr,Bad News (band)#0,False,False,False
+5adf58f15542993a75d264d2,bridge,100,lr_mmr,Bad News (band)#1,False,False,False
+5ae08dad55429945ae9593b9,bridge,250,summ,Matt Lauer#3,True,True,True
+5ae08dad55429945ae9593b9,bridge,250,summ,Willie Geist#2,True,True,True
+5ae08dad55429945ae9593b9,bridge,250,lr_mmr,Matt Lauer#3,False,False,False
+5ae08dad55429945ae9593b9,bridge,250,lr_mmr,Willie Geist#2,True,True,True
+5a8b8b3a5542995d1e6f13e5,bridge,250,summ,Tales of Old Grand Daddy#1,True,True,True
+5a8b8b3a5542995d1e6f13e5,bridge,250,lr_mmr,Tales of Old Grand Daddy#1,True,True,True
+5ab69c25554299110f219a39,bridge,250,summ,Old and in the Way (album)#1,True,True,True
+5ab69c25554299110f219a39,bridge,250,summ,Owsley Stanley#0,True,True,True
+5ab69c25554299110f219a39,bridge,250,summ,Owsley Stanley#1,True,True,True
+5ab69c25554299110f219a39,bridge,250,lr_mmr,Old and in the Way (album)#1,True,True,True
+5ab69c25554299110f219a39,bridge,250,lr_mmr,Owsley Stanley#0,True,True,True
+5ab69c25554299110f219a39,bridge,250,lr_mmr,Owsley Stanley#1,True,True,True
+5a836d8a554299123d8c2113,bridge,250,summ,Danny Bonaduce#1,True,True,True
+5a836d8a554299123d8c2113,bridge,250,summ,One Day at a Time#0,True,True,True
+5a836d8a554299123d8c2113,bridge,250,summ,One Day at a Time#1,True,True,True
+5a836d8a554299123d8c2113,bridge,250,lr_mmr,Danny Bonaduce#1,True,True,True
+5a836d8a554299123d8c2113,bridge,250,lr_mmr,One Day at a Time#0,True,True,True
+5a836d8a554299123d8c2113,bridge,250,lr_mmr,One Day at a Time#1,False,False,False
+5a77bef05542992a6e59dfaf,bridge,250,summ,Jan Schneider#0,True,True,True
+5a77bef05542992a6e59dfaf,bridge,250,summ,Jan Schneider#2,True,True,True
+5a77bef05542992a6e59dfaf,bridge,250,lr_mmr,Jan Schneider#0,True,False,True
+5a77bef05542992a6e59dfaf,bridge,250,lr_mmr,Jan Schneider#2,True,True,True
+5ae2090a5542997f29b3c214,bridge,250,summ,Barbados#0,True,True,True
+5ae2090a5542997f29b3c214,bridge,250,summ,Kieran Crichlow#0,True,True,True
+5ae2090a5542997f29b3c214,bridge,250,lr_mmr,Barbados#0,True,True,True
+5ae2090a5542997f29b3c214,bridge,250,lr_mmr,Kieran Crichlow#0,True,True,True
+5a81ad9855429903bc27b9a3,bridge,250,summ,2005 PDC World Darts Championship#0,True,True,True
+5a81ad9855429903bc27b9a3,bridge,250,lr_mmr,2005 PDC World Darts Championship#0,True,True,True
+5a7412b655429979e28828a1,bridge,250,summ,Helen Walton#0,True,True,True
+5a7412b655429979e28828a1,bridge,250,summ,Walton family#2,True,False,True
+5a7412b655429979e28828a1,bridge,250,lr_mmr,Helen Walton#0,True,True,True
+5a7412b655429979e28828a1,bridge,250,lr_mmr,Walton family#2,True,False,True
+5a792f3e554299029c4b5f20,bridge,250,summ,"Ferdinand III, Holy Roman Emperor#0",True,True,True
+5a792f3e554299029c4b5f20,bridge,250,summ,Maria Anna of Spain#0,True,True,True
+5a792f3e554299029c4b5f20,bridge,250,lr_mmr,"Ferdinand III, Holy Roman Emperor#0",True,True,True
+5a792f3e554299029c4b5f20,bridge,250,lr_mmr,Maria Anna of Spain#0,True,True,True
+5abfea825542994516f45527,bridge,250,summ,Evan and Jaron (album)#1,True,True,True
+5abfea825542994516f45527,bridge,250,summ,Serendipity (film)#0,True,True,True
+5abfea825542994516f45527,bridge,250,lr_mmr,Evan and Jaron (album)#1,False,False,False
+5abfea825542994516f45527,bridge,250,lr_mmr,Serendipity (film)#0,True,True,True
+5ade811e5542992fa25da7a0,bridge,250,summ,Marvel Classics Comics#1,True,True,True
+5ade811e5542992fa25da7a0,bridge,250,summ,Moby-Dick#0,True,True,True
+5ade811e5542992fa25da7a0,bridge,250,lr_mmr,Marvel Classics Comics#1,True,True,True
+5ade811e5542992fa25da7a0,bridge,250,lr_mmr,Moby-Dick#0,True,True,True
+5a769b115542993569682c51,bridge,250,summ,Mark O'Connor#0,True,True,True
+5a769b115542993569682c51,bridge,250,summ,Restless (Carl Perkins song)#4,True,True,True
+5a769b115542993569682c51,bridge,250,lr_mmr,Mark O'Connor#0,False,False,False
+5a769b115542993569682c51,bridge,250,lr_mmr,Restless (Carl Perkins song)#4,True,True,True
+5ab3e07e55429969a97a81e5,bridge,250,summ,1962 German Grand Prix#3,True,True,True
+5ab3e07e55429969a97a81e5,bridge,250,summ,John Surtees#2,True,True,True
+5ab3e07e55429969a97a81e5,bridge,250,lr_mmr,1962 German Grand Prix#3,True,True,True
+5ab3e07e55429969a97a81e5,bridge,250,lr_mmr,John Surtees#2,True,True,True
+5a84992e5542992a431d1a6d,bridge,250,summ,ROH 13th Anniversary Show#0,True,True,True
+5a84992e5542992a431d1a6d,bridge,250,summ,The Orleans#0,False,True,True
+5a84992e5542992a431d1a6d,bridge,250,summ,The Orleans#1,True,True,True
+5a84992e5542992a431d1a6d,bridge,250,lr_mmr,ROH 13th Anniversary Show#0,True,True,True
+5a84992e5542992a431d1a6d,bridge,250,lr_mmr,The Orleans#0,True,True,True
+5a84992e5542992a431d1a6d,bridge,250,lr_mmr,The Orleans#1,True,True,True
+5ae4d15255429908b6326483,bridge,250,summ,All the Light We Cannot See#0,True,True,True
+5ae4d15255429908b6326483,bridge,250,summ,Anthony Doerr#1,True,True,True
+5ae4d15255429908b6326483,bridge,250,lr_mmr,All the Light We Cannot See#0,True,True,True
+5ae4d15255429908b6326483,bridge,250,lr_mmr,Anthony Doerr#1,True,True,True
+5ac1a4745542991316484b82,bridge,250,summ,City of Salisbury#1,True,True,True
+5ac1a4745542991316484b82,bridge,250,summ,"Para Hills West, South Australia#0",True,True,True
+5ac1a4745542991316484b82,bridge,250,lr_mmr,City of Salisbury#1,True,True,True
+5ac1a4745542991316484b82,bridge,250,lr_mmr,"Para Hills West, South Australia#0",True,True,True
+5a905cea55429933b8a204f4,bridge,250,summ,Hal Moore#1,True,True,True
+5a905cea55429933b8a204f4,bridge,250,summ,We Were Soldiers#2,True,True,True
+5a905cea55429933b8a204f4,bridge,250,lr_mmr,Hal Moore#1,False,False,False
+5a905cea55429933b8a204f4,bridge,250,lr_mmr,We Were Soldiers#2,True,True,True
+5ae0380955429925eb1afc2e,bridge,500,summ,Love (magazine)#0,True,True,True
+5ae0380955429925eb1afc2e,bridge,500,summ,Tim Walker#0,True,True,True
+5ae0380955429925eb1afc2e,bridge,500,lr_mmr,Love (magazine)#0,True,True,True
+5ae0380955429925eb1afc2e,bridge,500,lr_mmr,Tim Walker#0,True,True,True
+5ae3fec55542995dadf242a4,bridge,500,summ,Phil Silvers#0,True,True,True
+5ae3fec55542995dadf242a4,bridge,500,summ,Roxie Hart (film)#0,True,False,True
+5ae3fec55542995dadf242a4,bridge,500,lr_mmr,Phil Silvers#0,True,True,True
+5ae3fec55542995dadf242a4,bridge,500,lr_mmr,Roxie Hart (film)#0,True,True,True
+5adf4b335542993a75d264a5,bridge,500,summ,Paul DeBoy#1,True,True,True
+5adf4b335542993a75d264a5,bridge,500,summ,Red Dead Redemption#0,True,True,True
+5adf4b335542993a75d264a5,bridge,500,lr_mmr,Paul DeBoy#1,True,True,True
+5adf4b335542993a75d264a5,bridge,500,lr_mmr,Red Dead Redemption#0,True,True,True
+5a8da70a5542994ba4e3dcea,bridge,500,summ,Ashly Burch#1,True,True,True
+5a8da70a5542994ba4e3dcea,bridge,500,summ,Horizon Zero Dawn#0,True,True,True
+5a8da70a5542994ba4e3dcea,bridge,500,lr_mmr,Ashly Burch#1,True,True,True
+5a8da70a5542994ba4e3dcea,bridge,500,lr_mmr,Horizon Zero Dawn#0,True,True,True
+5ab83f9f5542990e739ec891,bridge,500,summ,Mountain goat#0,True,True,True
+5ab83f9f5542990e739ec891,bridge,500,summ,Waputik Mountains#2,True,True,True
+5ab83f9f5542990e739ec891,bridge,500,lr_mmr,Mountain goat#0,True,True,True
+5ab83f9f5542990e739ec891,bridge,500,lr_mmr,Waputik Mountains#2,True,True,True
+5a832ad55542990548d0b1b5,bridge,500,summ,BrickCon#0,True,True,True
+5a832ad55542990548d0b1b5,bridge,500,summ,BrickCon#1,True,True,True
+5a832ad55542990548d0b1b5,bridge,500,summ,Lego#0,True,True,True
+5a832ad55542990548d0b1b5,bridge,500,lr_mmr,BrickCon#0,True,True,True
+5a832ad55542990548d0b1b5,bridge,500,lr_mmr,BrickCon#1,True,True,True
+5a832ad55542990548d0b1b5,bridge,500,lr_mmr,Lego#0,True,True,True
+5a76648f5542992db9473795,bridge,500,summ,Blue Origin#0,True,True,True
+5a76648f5542992db9473795,bridge,500,summ,Figure 2 Ranch Airport#2,True,True,True
+5a76648f5542992db9473795,bridge,500,lr_mmr,Blue Origin#0,True,True,True
+5a76648f5542992db9473795,bridge,500,lr_mmr,Figure 2 Ranch Airport#2,True,True,True
+5ac0e0c75542997d64295a6e,bridge,500,summ,CNCO#0,True,True,True
+5ac0e0c75542997d64295a6e,bridge,500,summ,Reggaetón Lento (Bailemos)#0,True,True,True
+5ac0e0c75542997d64295a6e,bridge,500,lr_mmr,CNCO#0,True,True,True
+5ac0e0c75542997d64295a6e,bridge,500,lr_mmr,Reggaetón Lento (Bailemos)#0,True,True,True
+5a7243915542990c210a4086,bridge,500,summ,University of North Carolina at Wilmington#0,True,True,True
+5a7243915542990c210a4086,bridge,500,summ,"Wilmington, North Carolina#1",True,True,True
+5a7243915542990c210a4086,bridge,500,lr_mmr,University of North Carolina at Wilmington#0,True,True,True
+5a7243915542990c210a4086,bridge,500,lr_mmr,"Wilmington, North Carolina#1",True,True,True
+5ac29a835542990b17b1542f,bridge,500,summ,Charlotte Riley#1,True,True,True
+5ac29a835542990b17b1542f,bridge,500,summ,The Priory (play)#1,True,True,True
+5ac29a835542990b17b1542f,bridge,500,lr_mmr,Charlotte Riley#1,True,True,True
+5ac29a835542990b17b1542f,bridge,500,lr_mmr,The Priory (play)#1,True,True,True
+5aded04755429975fa854fa7,bridge,500,summ,2007 New England Patriots season#0,True,True,True
+5aded04755429975fa854fa7,bridge,500,summ,Super Bowl XLII#0,True,True,True
+5aded04755429975fa854fa7,bridge,500,lr_mmr,2007 New England Patriots season#0,True,True,True
+5aded04755429975fa854fa7,bridge,500,lr_mmr,Super Bowl XLII#0,True,True,True
+5ae47fe255429913cc204482,bridge,500,summ,Holden Commodore (VF)#2,True,True,True
+5ae47fe255429913cc204482,bridge,500,summ,James Courtney#1,True,True,True
+5ae47fe255429913cc204482,bridge,500,lr_mmr,Holden Commodore (VF)#2,True,True,True
+5ae47fe255429913cc204482,bridge,500,lr_mmr,James Courtney#1,True,True,True
+5ac2bbd0554299218029db09,bridge,500,summ,The Thing of It Is...#0,True,True,True
+5ac2bbd0554299218029db09,bridge,500,summ,William Goldman#0,True,True,True
+5ac2bbd0554299218029db09,bridge,500,lr_mmr,The Thing of It Is...#0,True,True,True
+5ac2bbd0554299218029db09,bridge,500,lr_mmr,William Goldman#0,True,True,True
+5ab34a76554299233954ff3f,bridge,500,summ,Adelaide Miethke#0,True,True,True
+5ab34a76554299233954ff3f,bridge,500,summ,School of the Air#0,True,True,True
+5ab34a76554299233954ff3f,bridge,500,lr_mmr,Adelaide Miethke#0,True,True,True
+5ab34a76554299233954ff3f,bridge,500,lr_mmr,School of the Air#0,True,True,True
+5a8072a5554299485f5985f1,bridge,500,summ,2015 Africa Magic Viewers Choice Awards#0,True,True,True
+5a8072a5554299485f5985f1,bridge,500,summ,Lagos#0,True,True,True
+5a8072a5554299485f5985f1,bridge,500,lr_mmr,2015 Africa Magic Viewers Choice Awards#0,True,True,True
+5a8072a5554299485f5985f1,bridge,500,lr_mmr,Lagos#0,True,True,True
+5a83ef745542996488c2e4f8,bridge,500,summ,Du riechst so gut#3,True,True,True
+5a83ef745542996488c2e4f8,bridge,500,summ,Perfume (novel)#0,True,True,True
+5a83ef745542996488c2e4f8,bridge,500,lr_mmr,Du riechst so gut#3,True,True,True
+5a83ef745542996488c2e4f8,bridge,500,lr_mmr,Perfume (novel)#0,True,True,True
+5a7bcbc8554299294a54aae2,comparison,100,summ,Manhattan College#1,True,False,True
+5a7bcbc8554299294a54aae2,comparison,100,summ,Sir Syed University of Engineering and Technology#1,True,True,True
+5a7bcbc8554299294a54aae2,comparison,100,lr_mmr,Manhattan College#1,False,False,False
+5a7bcbc8554299294a54aae2,comparison,100,lr_mmr,Sir Syed University of Engineering and Technology#1,False,False,False
+5a7108fa5542994082a3e4ef,comparison,100,summ,Battle of Cold Harbor#0,True,True,True
+5a7108fa5542994082a3e4ef,comparison,100,summ,Second Battle of Bull Run#0,True,True,True
+5a7108fa5542994082a3e4ef,comparison,100,lr_mmr,Battle of Cold Harbor#0,False,True,True
+5a7108fa5542994082a3e4ef,comparison,100,lr_mmr,Second Battle of Bull Run#0,False,False,False
+5ae3d0bb5542990afbd1e1e5,comparison,100,summ,Alex Band#0,True,True,True
+5ae3d0bb5542990afbd1e1e5,comparison,100,summ,Dee Dee Ramone#0,True,True,True
+5ae3d0bb5542990afbd1e1e5,comparison,100,lr_mmr,Alex Band#0,False,False,False
+5ae3d0bb5542990afbd1e1e5,comparison,100,lr_mmr,Dee Dee Ramone#0,False,False,False
+5a7e1cad55429965cec5ea75,comparison,100,summ,Born in China#0,True,True,True
+5a7e1cad55429965cec5ea75,comparison,100,summ,Pocahontas (1995 film)#0,True,True,True
+5a7e1cad55429965cec5ea75,comparison,100,lr_mmr,Born in China#0,False,False,False
+5a7e1cad55429965cec5ea75,comparison,100,lr_mmr,Pocahontas (1995 film)#0,True,True,True
+5ac2546a554299636651997b,comparison,100,summ,Candlelight Red#1,True,True,True
+5ac2546a554299636651997b,comparison,100,summ,Motion City Soundtrack#2,True,True,True
+5ac2546a554299636651997b,comparison,100,lr_mmr,Candlelight Red#1,True,True,True
+5ac2546a554299636651997b,comparison,100,lr_mmr,Motion City Soundtrack#2,False,True,False
+5a7a70b355429941d65f2647,comparison,100,summ,Jerry Garcia#0,True,True,True
+5a7a70b355429941d65f2647,comparison,100,summ,Joe Gooch#0,True,True,True
+5a7a70b355429941d65f2647,comparison,100,lr_mmr,Jerry Garcia#0,False,False,False
+5a7a70b355429941d65f2647,comparison,100,lr_mmr,Joe Gooch#0,True,True,True
+5ae3e84b5542996836b02bf0,comparison,100,summ,Brainerd Lakes Regional Airport#0,True,True,True
+5ae3e84b5542996836b02bf0,comparison,100,summ,Salt Lake City International Airport#0,True,True,True
+5ae3e84b5542996836b02bf0,comparison,100,lr_mmr,Brainerd Lakes Regional Airport#0,False,False,True
+5ae3e84b5542996836b02bf0,comparison,100,lr_mmr,Salt Lake City International Airport#0,False,False,False
+5a7dd9445542997cc2c474ac,comparison,100,summ,J. G. Farrell#0,False,False,False
+5a7dd9445542997cc2c474ac,comparison,100,summ,J. G. Farrell#1,True,True,True
+5a7dd9445542997cc2c474ac,comparison,100,summ,Louis Aragon#1,True,False,False
+5a7dd9445542997cc2c474ac,comparison,100,lr_mmr,J. G. Farrell#0,True,True,True
+5a7dd9445542997cc2c474ac,comparison,100,lr_mmr,J. G. Farrell#1,False,False,False
+5a7dd9445542997cc2c474ac,comparison,100,lr_mmr,Louis Aragon#1,True,True,True
+5a7d2b535542995f4f402224,comparison,100,summ,Cornell University#1,True,True,True
+5a7d2b535542995f4f402224,comparison,100,summ,Dartmouth College#1,True,True,True
+5a7d2b535542995f4f402224,comparison,100,lr_mmr,Cornell University#1,False,False,False
+5a7d2b535542995f4f402224,comparison,100,lr_mmr,Dartmouth College#1,False,True,True
+5ac282875542996773102546,comparison,100,summ,James Bourne#1,True,True,True
+5ac282875542996773102546,comparison,100,summ,The Auteurs#0,True,True,True
+5ac282875542996773102546,comparison,100,lr_mmr,James Bourne#1,False,False,False
+5ac282875542996773102546,comparison,100,lr_mmr,The Auteurs#0,True,True,True
+5a90bd7b55429916514e7547,comparison,100,summ,Aichryson#0,True,True,True
+5a90bd7b55429916514e7547,comparison,100,summ,Polypodium#0,True,True,True
+5a90bd7b55429916514e7547,comparison,100,lr_mmr,Aichryson#0,False,False,False
+5a90bd7b55429916514e7547,comparison,100,lr_mmr,Polypodium#0,True,True,True
+5a8ec3205542995a26add506,comparison,100,summ,Dashboard Confessional#0,True,False,True
+5a8ec3205542995a26add506,comparison,100,summ,World Party#0,True,True,True
+5a8ec3205542995a26add506,comparison,100,lr_mmr,Dashboard Confessional#0,True,True,True
+5a8ec3205542995a26add506,comparison,100,lr_mmr,World Party#0,True,True,True
+5ac39df8554299741d48a2b6,comparison,100,summ,Euptelea#0,True,True,True
+5ac39df8554299741d48a2b6,comparison,100,summ,Muehlenbeckia#0,True,True,True
+5ac39df8554299741d48a2b6,comparison,100,lr_mmr,Euptelea#0,True,True,True
+5ac39df8554299741d48a2b6,comparison,100,lr_mmr,Muehlenbeckia#0,False,True,True
+5a78d16455429974737f78bb,comparison,100,summ,Ernst Messerschmid#0,True,True,True
+5a78d16455429974737f78bb,comparison,100,summ,Philippe Perrin#0,True,True,True
+5a78d16455429974737f78bb,comparison,100,lr_mmr,Ernst Messerschmid#0,True,True,True
+5a78d16455429974737f78bb,comparison,100,lr_mmr,Philippe Perrin#0,False,False,False
+5a7652435542992d0ec060a5,comparison,100,summ,Alessandro Scarlatti#0,False,False,False
+5a7652435542992d0ec060a5,comparison,100,summ,Pyotr Ilyich Tchaikovsky#0,False,False,True
+5a7652435542992d0ec060a5,comparison,100,summ,Pyotr Ilyich Tchaikovsky#1,True,True,True
+5a7652435542992d0ec060a5,comparison,100,lr_mmr,Alessandro Scarlatti#0,False,False,False
+5a7652435542992d0ec060a5,comparison,100,lr_mmr,Pyotr Ilyich Tchaikovsky#0,False,False,True
+5a7652435542992d0ec060a5,comparison,100,lr_mmr,Pyotr Ilyich Tchaikovsky#1,True,True,True
+5a77452155429972597f14e1,comparison,100,summ,Marion's Piazza#1,True,True,True
+5a77452155429972597f14e1,comparison,100,summ,Round Table Pizza#0,True,True,True
+5a77452155429972597f14e1,comparison,100,lr_mmr,Marion's Piazza#1,False,False,False
+5a77452155429972597f14e1,comparison,100,lr_mmr,Round Table Pizza#0,True,True,True
+5ae3639b5542991a06ce99b2,comparison,100,summ,Lumpen (magazine)#0,False,False,False
+5ae3639b5542991a06ce99b2,comparison,100,summ,Saveur#3,True,True,True
+5ae3639b5542991a06ce99b2,comparison,100,lr_mmr,Lumpen (magazine)#0,True,True,True
+5ae3639b5542991a06ce99b2,comparison,100,lr_mmr,Saveur#3,False,False,False
+5a85e24a5542994775f6067f,comparison,250,summ,Hoodoo Gurus#0,True,True,True
+5a85e24a5542994775f6067f,comparison,250,summ,Pierre Bouvier#0,True,True,True
+5a85e24a5542994775f6067f,comparison,250,lr_mmr,Hoodoo Gurus#0,True,True,True
+5a85e24a5542994775f6067f,comparison,250,lr_mmr,Pierre Bouvier#0,False,False,False
+5a84cd4b5542991dd0999dfe,comparison,250,summ,Boy George#0,True,True,True
+5a84cd4b5542991dd0999dfe,comparison,250,summ,Boy George#2,True,True,True
+5a84cd4b5542991dd0999dfe,comparison,250,summ,Kyosuke Himuro#0,True,True,True
+5a84cd4b5542991dd0999dfe,comparison,250,summ,Kyosuke Himuro#1,True,True,True
+5a84cd4b5542991dd0999dfe,comparison,250,lr_mmr,Boy George#0,True,True,True
+5a84cd4b5542991dd0999dfe,comparison,250,lr_mmr,Boy George#2,False,False,False
+5a84cd4b5542991dd0999dfe,comparison,250,lr_mmr,Kyosuke Himuro#0,True,True,True
+5a84cd4b5542991dd0999dfe,comparison,250,lr_mmr,Kyosuke Himuro#1,True,True,True
+5a8460d5554299123d8c2229,comparison,250,summ,Kim Tae-yeon#1,True,True,True
+5a8460d5554299123d8c2229,comparison,250,summ,Yang Yo-seob#1,True,True,True
+5a8460d5554299123d8c2229,comparison,250,lr_mmr,Kim Tae-yeon#1,True,True,True
+5a8460d5554299123d8c2229,comparison,250,lr_mmr,Yang Yo-seob#1,True,True,True
+5a7a77425542995eb53be83e,comparison,250,summ,Brady Seals#5,True,True,True
+5a7a77425542995eb53be83e,comparison,250,summ,Nick Carter (musician)#2,True,True,True
+5a7a77425542995eb53be83e,comparison,250,lr_mmr,Brady Seals#5,True,True,True
+5a7a77425542995eb53be83e,comparison,250,lr_mmr,Nick Carter (musician)#2,False,False,False
+5ab746c8554299110f219aef,comparison,250,summ,Angostura bitters#0,True,True,True
+5ab746c8554299110f219aef,comparison,250,summ,Springbokkie#0,True,True,True
+5ab746c8554299110f219aef,comparison,250,lr_mmr,Angostura bitters#0,True,True,True
+5ab746c8554299110f219aef,comparison,250,lr_mmr,Springbokkie#0,True,True,True
+5a75447b55429974ef308cbf,comparison,250,summ,Battle of Okinawa#0,True,True,True
+5a75447b55429974ef308cbf,comparison,250,summ,Operation Diadem#0,True,True,True
+5a75447b55429974ef308cbf,comparison,250,lr_mmr,Battle of Okinawa#0,True,True,True
+5a75447b55429974ef308cbf,comparison,250,lr_mmr,Operation Diadem#0,True,True,True
+5a84d80c5542992a431d1ab5,comparison,250,summ,270 Park Avenue#0,True,True,True
+5a84d80c5542992a431d1ab5,comparison,250,summ,MiMA (building)#0,True,True,True
+5a84d80c5542992a431d1ab5,comparison,250,summ,MiMA (building)#2,True,True,True
+5a84d80c5542992a431d1ab5,comparison,250,lr_mmr,270 Park Avenue#0,True,True,True
+5a84d80c5542992a431d1ab5,comparison,250,lr_mmr,MiMA (building)#0,True,True,True
+5a84d80c5542992a431d1ab5,comparison,250,lr_mmr,MiMA (building)#2,True,True,True
+5abf877c5542990832d3a147,comparison,250,summ,Kabataş Erkek Lisesi#1,True,True,True
+5abf877c5542990832d3a147,comparison,250,summ,Küçüksu Palace#0,True,True,True
+5abf877c5542990832d3a147,comparison,250,lr_mmr,Kabataş Erkek Lisesi#1,False,True,False
+5abf877c5542990832d3a147,comparison,250,lr_mmr,Küçüksu Palace#0,True,True,True
+5abb8a9b5542996cc5e4a016,comparison,250,summ,Bernard-Marie Koltès#0,True,True,True
+5abb8a9b5542996cc5e4a016,comparison,250,summ,Philip José Farmer#0,True,True,True
+5abb8a9b5542996cc5e4a016,comparison,250,lr_mmr,Bernard-Marie Koltès#0,True,True,True
+5abb8a9b5542996cc5e4a016,comparison,250,lr_mmr,Philip José Farmer#0,True,True,True
+5a831fcc55429940e5e1a96a,comparison,250,summ,Glenn Frey#0,True,True,True
+5a831fcc55429940e5e1a96a,comparison,250,summ,Kurt Cobain#0,True,True,True
+5a831fcc55429940e5e1a96a,comparison,250,lr_mmr,Glenn Frey#0,True,True,True
+5a831fcc55429940e5e1a96a,comparison,250,lr_mmr,Kurt Cobain#0,True,True,True
+5a73987c55429978a71e9039,comparison,250,summ,A Kid in King Arthur's Court#0,True,True,True
+5a73987c55429978a71e9039,comparison,250,summ,The Great Locomotive Chase#0,True,True,True
+5a73987c55429978a71e9039,comparison,250,lr_mmr,A Kid in King Arthur's Court#0,True,True,True
+5a73987c55429978a71e9039,comparison,250,lr_mmr,The Great Locomotive Chase#0,True,True,True
+5a7da9ae5542995f4f4022b1,comparison,250,summ,Dark Tower (game)#0,True,True,True
+5a7da9ae5542995f4f4022b1,comparison,250,summ,Downfall (game)#0,True,True,True
+5a7da9ae5542995f4f4022b1,comparison,250,lr_mmr,Dark Tower (game)#0,True,True,True
+5a7da9ae5542995f4f4022b1,comparison,250,lr_mmr,Downfall (game)#0,True,True,True
+5a7f22005542993067513656,comparison,250,summ,Jon Hume#0,True,True,True
+5a7f22005542993067513656,comparison,250,summ,Jon Hume#2,True,True,True
+5a7f22005542993067513656,comparison,250,summ,Kele Okereke#0,True,True,True
+5a7f22005542993067513656,comparison,250,lr_mmr,Jon Hume#0,True,True,True
+5a7f22005542993067513656,comparison,250,lr_mmr,Jon Hume#2,True,True,True
+5a7f22005542993067513656,comparison,250,lr_mmr,Kele Okereke#0,True,False,True
+5a89fa2655429970aeb701d2,comparison,250,summ,Anne Tyler#0,True,True,True
+5a89fa2655429970aeb701d2,comparison,250,summ,Stanley Elkin#0,True,True,True
+5a89fa2655429970aeb701d2,comparison,250,lr_mmr,Anne Tyler#0,True,True,True
+5a89fa2655429970aeb701d2,comparison,250,lr_mmr,Stanley Elkin#0,True,True,True
+5ab9cfb455429970cfb8ebae,comparison,250,summ,American Jobs#0,True,True,True
+5ab9cfb455429970cfb8ebae,comparison,250,summ,Über Goober#0,True,True,True
+5ab9cfb455429970cfb8ebae,comparison,250,lr_mmr,American Jobs#0,True,True,True
+5ab9cfb455429970cfb8ebae,comparison,250,lr_mmr,Über Goober#0,True,True,True
+5a81fbc25542990a1d231f09,comparison,250,summ,Billy Martin (tennis)#1,True,True,True
+5a81fbc25542990a1d231f09,comparison,250,summ,Sandy Mayer#0,True,True,True
+5a81fbc25542990a1d231f09,comparison,250,lr_mmr,Billy Martin (tennis)#1,True,True,True
+5a81fbc25542990a1d231f09,comparison,250,lr_mmr,Sandy Mayer#0,True,True,True
+5a8cc602554299653c1aa11a,comparison,250,summ,Cathy Berberian#0,True,True,True
+5a8cc602554299653c1aa11a,comparison,250,summ,Dickran Tevrizian#0,True,True,True
+5a8cc602554299653c1aa11a,comparison,250,lr_mmr,Cathy Berberian#0,True,True,True
+5a8cc602554299653c1aa11a,comparison,250,lr_mmr,Dickran Tevrizian#0,True,True,True
+5a7b241b554299042af8f705,comparison,500,summ,Averroes#0,True,True,True
+5a7b241b554299042af8f705,comparison,500,summ,Ibn Taymiyyah#0,True,True,True
+5a7b241b554299042af8f705,comparison,500,lr_mmr,Averroes#0,True,True,True
+5a7b241b554299042af8f705,comparison,500,lr_mmr,Ibn Taymiyyah#0,True,True,True
+5a80fd17554299260e20a1f1,comparison,500,summ,Divine Trash#0,True,True,True
+5a80fd17554299260e20a1f1,comparison,500,summ,Zoo (2007 film)#1,True,True,True
+5a80fd17554299260e20a1f1,comparison,500,summ,Zoo (2007 film)#2,True,True,True
+5a80fd17554299260e20a1f1,comparison,500,lr_mmr,Divine Trash#0,True,True,True
+5a80fd17554299260e20a1f1,comparison,500,lr_mmr,Zoo (2007 film)#1,True,True,True
+5a80fd17554299260e20a1f1,comparison,500,lr_mmr,Zoo (2007 film)#2,True,True,True
+5add74b95542992ae4cec56f,comparison,500,summ,Hires Root Beer#1,True,True,True
+5add74b95542992ae4cec56f,comparison,500,summ,Lucozade#1,True,True,True
+5add74b95542992ae4cec56f,comparison,500,lr_mmr,Hires Root Beer#1,True,True,True
+5add74b95542992ae4cec56f,comparison,500,lr_mmr,Lucozade#1,True,True,True
+5a85ebe75542996432c5712a,comparison,500,summ,Frozen 2#0,True,True,True
+5a85ebe75542996432c5712a,comparison,500,summ,Ride a Wild Pony#0,True,True,True
+5a85ebe75542996432c5712a,comparison,500,lr_mmr,Frozen 2#0,True,True,True
+5a85ebe75542996432c5712a,comparison,500,lr_mmr,Ride a Wild Pony#0,True,True,True
+5a78bc6b554299148911f979,comparison,500,summ,Naj#0,True,True,True
+5a78bc6b554299148911f979,comparison,500,summ,Woman's Era#0,True,True,True
+5a78bc6b554299148911f979,comparison,500,lr_mmr,Naj#0,True,True,True
+5a78bc6b554299148911f979,comparison,500,lr_mmr,Woman's Era#0,True,True,True
+5a7e14505542995ed0d16685,comparison,500,summ,Champlain Canal#0,True,True,True
+5a7e14505542995ed0d16685,comparison,500,summ,Warren County Canal#0,True,True,True
+5a7e14505542995ed0d16685,comparison,500,lr_mmr,Champlain Canal#0,True,True,True
+5a7e14505542995ed0d16685,comparison,500,lr_mmr,Warren County Canal#0,True,True,True
+5a74f8235542993748c89766,comparison,500,summ,Black Mouth Cur#0,True,True,True
+5a74f8235542993748c89766,comparison,500,summ,Havanese#0,True,True,True
+5a74f8235542993748c89766,comparison,500,lr_mmr,Black Mouth Cur#0,True,True,True
+5a74f8235542993748c89766,comparison,500,lr_mmr,Havanese#0,True,True,True
+5abdc0ad55429933744ab81b,comparison,500,summ,Goldfinger (band)#0,True,True,True
+5abdc0ad55429933744ab81b,comparison,500,summ,The Fray#1,True,True,True
+5abdc0ad55429933744ab81b,comparison,500,lr_mmr,Goldfinger (band)#0,True,True,True
+5abdc0ad55429933744ab81b,comparison,500,lr_mmr,The Fray#1,True,True,True
+5ae383e15542992f92d822fb,comparison,500,summ,Heavyweights#0,True,True,True
+5ae383e15542992f92d822fb,comparison,500,summ,The Apple Dumpling Gang (film)#0,True,True,True
+5ae383e15542992f92d822fb,comparison,500,lr_mmr,Heavyweights#0,True,True,True
+5ae383e15542992f92d822fb,comparison,500,lr_mmr,The Apple Dumpling Gang (film)#0,True,True,True
+5a84a4e35542992a431d1a81,comparison,500,summ,Jimmy Barnes#1,True,True,True
+5a84a4e35542992a431d1a81,comparison,500,summ,Jimmy Barnes#2,True,True,True
+5a84a4e35542992a431d1a81,comparison,500,summ,Yang Seung-ho#0,True,True,True
+5a84a4e35542992a431d1a81,comparison,500,lr_mmr,Jimmy Barnes#1,True,True,True
+5a84a4e35542992a431d1a81,comparison,500,lr_mmr,Jimmy Barnes#2,True,True,True
+5a84a4e35542992a431d1a81,comparison,500,lr_mmr,Yang Seung-ho#0,True,True,True
+5a79332555429907847277e7,comparison,500,summ,Bryce Courtenay#0,True,True,True
+5a79332555429907847277e7,comparison,500,summ,Juan Carlos Onetti#0,True,True,True
+5a79332555429907847277e7,comparison,500,lr_mmr,Bryce Courtenay#0,True,True,True
+5a79332555429907847277e7,comparison,500,lr_mmr,Juan Carlos Onetti#0,True,True,True
+5a7ced4355429909bec76895,comparison,500,summ,Gasland#0,True,True,True
+5a7ced4355429909bec76895,comparison,500,summ,To Shoot an Elephant#0,True,True,True
+5a7ced4355429909bec76895,comparison,500,lr_mmr,Gasland#0,True,True,True
+5a7ced4355429909bec76895,comparison,500,lr_mmr,To Shoot an Elephant#0,True,True,True
+5ab4028555429976abd1bd2b,comparison,500,summ,Hengyang#2,True,True,True
+5ab4028555429976abd1bd2b,comparison,500,summ,Shanghai#0,True,True,True
+5ab4028555429976abd1bd2b,comparison,500,lr_mmr,Hengyang#2,True,True,True
+5ab4028555429976abd1bd2b,comparison,500,lr_mmr,Shanghai#0,True,True,True
+5a762cf0554299109176e6a4,comparison,500,summ,Bertalan Farkas#0,True,True,True
+5a762cf0554299109176e6a4,comparison,500,summ,Hans Schlegel#0,True,True,True
+5a762cf0554299109176e6a4,comparison,500,lr_mmr,Bertalan Farkas#0,True,True,True
+5a762cf0554299109176e6a4,comparison,500,lr_mmr,Hans Schlegel#0,True,True,True
+5abdbabe5542993f32c2a028,comparison,500,summ,Affenpinscher#0,True,True,True
+5abdbabe5542993f32c2a028,comparison,500,summ,Villanuco de Las Encartaciones#0,True,True,True
+5abdbabe5542993f32c2a028,comparison,500,lr_mmr,Affenpinscher#0,True,True,True
+5abdbabe5542993f32c2a028,comparison,500,lr_mmr,Villanuco de Las Encartaciones#0,True,True,True
+5ae0cf8355429945ae959464,comparison,500,summ,Ben Folds#0,True,True,True
+5ae0cf8355429945ae959464,comparison,500,summ,Nic Offer#0,True,True,True
+5ae0cf8355429945ae959464,comparison,500,lr_mmr,Ben Folds#0,True,True,True
+5ae0cf8355429945ae959464,comparison,500,lr_mmr,Nic Offer#0,True,True,True

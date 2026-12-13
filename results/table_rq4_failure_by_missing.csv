@@ -1,0 +1,9 @@
+type,missing_cat,n,new_failure_rate
+bridge,all support kept,40336,0.852836176120587
+bridge,both gold docs incomplete,8432,34.02514231499051
+bridge,bridge: answer doc incomplete,9408,22.597789115646258
+bridge,bridge: bridge-entity doc incomplete,7566,3.0399154110494315
+bridge,bridge: one doc incomplete (hop unknown),3954,2.7819929185634797
+comparison,all support kept,12753,0.51752528816749
+comparison,both gold docs incomplete,1588,10.70528967254408
+comparison,one comparison entity incomplete,4667,6.749517891579172

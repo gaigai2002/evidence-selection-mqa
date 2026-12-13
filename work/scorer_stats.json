@@ -1,0 +1,1 @@
+{"C": 1.0, "tune_AP": 0.5334396488438687, "tune_AUC": 0.9193013174482643, "fit_seconds": 5.305361986160278, "cos_tune_AUC": 0.8951234017246507, "cos_tune_AP": 0.4404678302804885, "n_train_questions": 8000, "n_train_sentences": 332118, "pos_rate": 0.05806671122914145, "embed_seconds_train": 1911.1698393821716}

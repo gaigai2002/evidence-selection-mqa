@@ -1,0 +1,89 @@
+{
+ "closed_book": {
+  "f1": 42.562312984513795,
+  "em": 32.800000000000004,
+  "f1_by_type": {
+   "bridge": 35.85109125516872,
+   "comparison": 67.06607604282023
+  },
+  "em_by_type": {
+   "bridge": 25.477707006369428,
+   "comparison": 59.53488372093023
+  }
+ },
+ "budget_binding": [
+  {
+   "budget": 100,
+   "runs_where_budget_binds_%": 97.56666666666666
+  },
+  {
+   "budget": 175,
+   "runs_where_budget_binds_%": 84.93333333333334
+  },
+  {
+   "budget": 250,
+   "runs_where_budget_binds_%": 63.66666666666667
+  },
+  {
+   "budget": 500,
+   "runs_where_budget_binds_%": 12.9
+  },
+  {
+   "budget": 1000,
+   "runs_where_budget_binds_%": 0.23333333333333336
+  },
+  {
+   "budget": 2000,
+   "runs_where_budget_binds_%": 0.0
+  }
+ ],
+ "extraction": {
+  "sf_recall": 91.12333333333332,
+  "full_support": 78.0,
+  "records_tx_tokens": 250.406,
+  "tx_tokens_p90": 417.0999999999999,
+  "tx_tokens_max": 1036.0
+ },
+ "rq4": {
+  "risk_difference": [
+   {
+    "status": "split",
+    "n_lost": 18069,
+    "n_kept": 30315,
+    "fail_if_lost_%": 15.42420720571144,
+    "fail_if_kept_%": 0.8873494969487052,
+    "risk_diff_pp": 14.536857708762735,
+    "ci_lo": 14.01790908231295,
+    "ci_hi": 15.103560807328027
+   },
+   {
+    "status": "colocated",
+    "n_lost": 17546,
+    "n_kept": 22774,
+    "fail_if_lost_%": 17.28599110908469,
+    "fail_if_kept_%": 0.6191270747343461,
+    "risk_diff_pp": 16.666864034350347,
+    "ci_lo": 16.08983633741129,
+    "ci_hi": 17.241043480374326
+   }
+  ],
+  "status_uncapped": [
+   {
+    "status": "colocated",
+    "n": 1365,
+    "f1": 0.7809140244000324,
+    "em": 0.613919413919414,
+    "extract_full": 0.7963369963369963,
+    "extract_recall": 0.9215262515262516
+   },
+   {
+    "status": "split",
+    "n": 1635,
+    "f1": 0.7736787283775898,
+    "em": 0.6146788990825688,
+    "extract_full": 0.7663608562691131,
+    "extract_recall": 0.9026401630988786
+   }
+  ]
+ }
+}

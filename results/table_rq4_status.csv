@@ -1,0 +1,9 @@
+status,type,lost,n,new_failure_rate
+colocated,bridge,support kept,17387,0.707425087709208
+colocated,bridge,support lost,14113,19.606036987174946
+colocated,comparison,support kept,5387,0.3341377390012994
+colocated,comparison,support lost,3433,7.748325080104864
+split,bridge,support kept,22949,0.9630049239618284
+split,bridge,support lost,15247,16.842657571981373
+split,comparison,support kept,7366,0.65164268259571
+split,comparison,support lost,2822,7.76045357902197

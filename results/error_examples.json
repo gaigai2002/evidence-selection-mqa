@@ -1,0 +1,385 @@
+[
+ {
+  "qid": "5a7d61645542997cc2c47455",
+  "type": "bridge",
+  "method": "lr",
+  "budget": 250,
+  "status": "split",
+  "question": "Priest Rapids Dam is located near which nuclear production complex?",
+  "gold": "Hanford Site",
+  "pred": "Hanford Nuclear Reservation",
+  "missing": [
+   "Hanford Site#0",
+   "Hanford Site#1"
+  ],
+  "category": "bridge: answer doc incomplete",
+  "msg_A": "Evidence from reader A:\n[Priest Rapids #0] Priest Rapids was a narrow, fast-flowing stretch of the Columbia River, located in the central region of the U.S. state of Washington.\n[Priest Rapids #1] It was flooded by the construction of the Priest Rapids Dam in the 1950s.\n[Grant County Public Utility District #5] Grant County PUD operates two hydroelectric projects, Priest Rapids Dam and Wanapum Dam.\n[Priest Rapids Lake #1] It was created in 1959 with the construction of Priest Rapids Dam.",
+  "msg_B": "Evidence from reader B:\n[Priest Rapids Dam #0] Priest Rapids Dam is a hydroelectric, concrete gravity dam; located on the Columbia River, between the Yakima Firing Range and the Hanford Nuclear Reservation, and bridges Yakima County and Grant County, in the U.S. state of Washington.\n[Umtanum Ridge #1] It runs for approximately 55 miles east-southeast from the Cascade Range, through the Yakima Training Center to the edge of the Columbia River at Priest Rapids Dam and Hanford Reach."
+ },
+ {
+  "qid": "5adf5e285542992d7e9f9323",
+  "type": "bridge",
+  "method": "cos",
+  "budget": 250,
+  "status": "colocated",
+  "question": "When was the judge born who made notable contributions to the trial of the man who tortured, raped, and murdered eight student nurses from South Chicago Community Hospital on the night of July 13-14, 1966?",
+  "gold": "June 4, 1931",
+  "pred": "Louis B. Garippo",
+  "missing": [
+   "Louis B. Garippo#0"
+  ],
+  "category": "bridge: answer doc incomplete",
+  "msg_A": "Evidence from reader A:\n[Empty Eyes (CSI: Crime Scene Investigation) #2] The crime portrayed in this episode had many similar elements to the murder of eight student nurses from South Chicago Community Hospital in 1966 by Richard Speck.",
+  "msg_B": "Evidence from reader B:\n[Louis B. Garippo #1] He also made notable contributions during the trial of Richard Speck and the controversy which surrounded Chief Illiniwek.\n[Richard Speck #0] Richard Benjamin Speck (December 6, 1941 \u2013 December 5, 1991) was an American mass murderer who systematically tortured, raped, and murdered eight student nurses from South Chicago Community Hospital on the night of July 13-14, 1966."
+ },
+ {
+  "qid": "5addce005542997dc790703c",
+  "type": "bridge",
+  "method": "trunc",
+  "budget": 250,
+  "status": "split",
+  "question": "How many daily flights are made by the Thai long-haul low-fare airline (part of the AirAsia Group) headquartered and based at Don Mueang International Airport?",
+  "gold": "21",
+  "pred": "unknown",
+  "missing": [
+   "AirAsia Group destinations#0",
+   "AirAsia Group destinations#2"
+  ],
+  "category": "bridge: answer doc incomplete",
+  "msg_A": "Evidence from reader A:\n[Thai AirAsia #0] Thai AirAsia (, Thai: \u0e44\u0e17\u0e22\u0e41\u0e2d\u0e23\u0e4c\u0e40\u0e2d\u0e40\u0e0a\u0e35\u0e22 ) is a joint venture of Malaysian low-fare airline AirAsia (Thai: \u0e41\u0e2d\u0e23\u0e4c\u0e40\u0e2d\u0e40\u0e0a\u0e35\u0e22 ) and Thailand's Asia Aviation.\n[Thai AirAsia #1] It serves AirAsia's regularly scheduled domestic and international flights from Bangkok and other cities in Thailand.",
+  "msg_B": "Evidence from reader B:\n[Thai AirAsia X #0] Thai AirAsia X (Thai: \u0e44\u0e17\u0e22\u0e41\u0e2d\u0e23\u0e4c\u0e40\u0e2d\u0e40\u0e0a\u0e35\u0e22 \u0e40\u0e2d\u0e01\u0e0b\u0e4c ) is a Thai long-haul low-fare airline headquartered and based at Don Mueang International Airport in Bangkok.\n[Thai AirAsia X #1] It is a joint venture of AirAsia X from Malaysia and Thai AirAsia."
+ },
+ {
+  "qid": "5ae760415542997b22f6a708",
+  "type": "bridge",
+  "method": "cos_mmr",
+  "budget": 250,
+  "status": "split",
+  "question": "Which of the people that helped Max Hoffmann do defeat the Russia army was born on 9 April 1865?",
+  "gold": "Erich Friedrich Wilhelm Ludendorff",
+  "pred": "Thomas Masters",
+  "missing": [
+   "Erich Ludendorff#0"
+  ],
+  "category": "bridge: answer doc incomplete",
+  "msg_A": "Evidence from reader A:\n[Thomas Masters #0] Reverend Thomas Heywood Masters, CBE (9 April 1865 \u2013 1 September 1939) was an Anglican priest.\n[Max Hoffmann #2] Hoffmann, along with Hindenburg and Ludendorff, masterminded the devastating defeat of the Russian armies at Tannenberg and the Masurian Lakes.",
+  "msg_B": "Evidence from reader B:\n[Erich Ludendorff #1] From August 1916, his appointment as Quartermaster general (\"Erster Generalquartiermeister\") made him the leader (along with Paul von Hindenburg) of the German war efforts during World War I until his resignation in October 1918, just before the end of hostilities.\n[Polish\u2013Soviet War in 1919 #2] However the commander of the German forces in the east, Max Hoffmann, a chief negotiator in the Treaty of Brest-Litovsk, was facing increasing difficulties."
+ },
+ {
+  "qid": "5a84807d554299123d8c2278",
+  "type": "bridge",
+  "method": "trunc",
+  "budget": 250,
+  "status": "colocated",
+  "question": "What is the occupation of the father of the actor that plays Will Graham on teh series \"Hannibal\"?",
+  "gold": "Philosophy professor",
+  "pred": "Hugh Dancy's father is Jonathan Dancy, a philosopher",
+  "missing": [
+   "Hugh Dancy#1",
+   "Oeuf (Hannibal)#2"
+  ],
+  "category": "both gold docs incomplete",
+  "msg_A": "Evidence from reader A:\n[Amuse-Bouche (Hannibal) #3] The series is based on characters and elements appearing in Thomas Harris' novels \"Red Dragon\" and \"Hannibal\", with focus on the relationship between FBI special investigator Will Graham (Hugh Dancy) and Dr. Hannibal Lecter (Mads Mikkelsen), a forensic psychiatrist destined to become Graham's most cunning enemy.",
+  "msg_B": "Evidence from reader B:\n[Potage (Hannibal) #3] The series is based on characters and elements appearing in Thomas Harris' novels \"Red Dragon\" and \"Hannibal\", with focus on the relationship between FBI special investigator Will Graham (Hugh Dancy) and Dr. Hannibal Lecter (Mads Mikkelsen), a forensic psychiatrist destined to become Graham's most cunning enemy."
+ },
+ {
+  "qid": "5a81018755429938b6142287",
+  "type": "bridge",
+  "method": "lr",
+  "budget": 500,
+  "status": "split",
+  "question": "Who is the fictional head of a British Secret Service division and for which a one-time missionary was the inspiration for?",
+  "gold": "Q",
+  "pred": "Q (James Bond quartermaster)",
+  "missing": [
+   "Q (James Bond)#0"
+  ],
+  "category": "bridge: one doc incomplete (hop unknown)",
+  "msg_A": "Evidence from reader A:\n[Charles Fraser-Smith #0] Charles Fraser-Smith (26 January 1904 \u2013 9 November 1992) was an author and one-time missionary who is widely credited as being the inspiration for Ian Fleming's James Bond quartermaster Q.\n[Charles Fraser-Smith #1] During World War II, Fraser-Smith worked for the Ministry of Supply, fabricating equipment nicknamed \"Q-devices\" (after Q-ships) for SOE agents operating in occupied Europe.\n[Kingsman (franchise) #0] Kingsman is a British-American media franchise focused on the fictional organisation \"Kingsman\", which originally appeared in a UK-made spy action-comedy comic book series written by Mark Millar and Dave Gibbons, colored by Angus McKie, edited by Nicole Wiley Boose, published by Icon Comics, an imprint of American published Marvel Comics.\n[Kingsman (franchise) #2] The first volume of the series was originally known simply as The Secret Service and was rebranded to tie-in with the The comic series is set in Mark Millar's shared universe, the \"Millarverse\"; with the celebrity kidnappings taking place in \"Kingsman\" Vol.",
+  "msg_B": "Evidence from reader B:\n[Colonel Sun #3] \"Colonel Sun\" centres on the fictional British Secret Service operative James Bond and his mission to track down the kidnappers of M, his superior at the Secret Service.\n[Q (James Bond) #1] Q (standing for Quartermaster as well as a reference to the deceptive Q-ships) is a job title, unlike M, which is a cypher for the character's name.\n[Q (James Bond) #2] He is the head of Q Branch (or later Q Division), the fictional research and development division of the British Secret Service."
+ },
+ {
+  "qid": "5add3acb5542990dbb2f7ddc",
+  "type": "bridge",
+  "method": "lr_mmr",
+  "budget": 250,
+  "status": "colocated",
+  "question": "Whose real-life story was the inspiration of the film which included the song \"We All Die Young\"?",
+  "gold": "Tim \"Ripper\" Owens",
+  "pred": "Chris \"Izzy\" Cole",
+  "missing": [
+   "Rock Star (2001 film)#0",
+   "Rock Star (2001 film)#1",
+   "We All Die Young#0"
+  ],
+  "category": "both gold docs incomplete",
+  "msg_A": "Evidence from reader A:\n[Francis L. Sampson #1] Notably, his real-life story of rescuing a young soldier became the inspiration for the film \"Saving Private Ryan\".\n[I Can Make You Love Me #1] The film is based on the real-life story of American mass murderer Richard Farley, a former employee of ESL Incorporated whose romantic obsession and subsequent stalking of co-worker Laura Black culminated in the mass murder of several co-workers at ESL's headquarters in California, resulting in the first anti-stalking laws to be enacted in the United States.",
+  "msg_B": "Evidence from reader B:\n[We All Die Young #2] The song was covered by the fictional band Steel Dragon in the 2001 film \"Rock Star\", with Miljenko Matijevic on vocals, Zakk Wylde on guitar, Jeff Pilson on bass and Jason Bonham on drums.\n[We All Die Young #3] For the movie, Matijevic performed the vocals for Mark Wahlberg's character, Chris \"Izzy\" Cole."
+ },
+ {
+  "qid": "5ab96ab755429970cfb8eacd",
+  "type": "bridge",
+  "method": "cos",
+  "budget": 250,
+  "status": "split",
+  "question": "Ellie Goulding worked with what other writers on her third studio album, Delirium?",
+  "gold": "Max Martin, Savan Kotecha and Ilya Salmanzadeh",
+  "pred": "Insufficient evidence",
+  "missing": [
+   "Delirium (Ellie Goulding album)#3",
+   "On My Mind (Ellie Goulding song)#2"
+  ],
+  "category": "both gold docs incomplete",
+  "msg_A": "Evidence from reader A:\n[Love Me like You Do #4] The song was also included on Goulding's third studio album, \"Delirium\" (2015).\n[On My Mind (Ellie Goulding song) #0] \"On My Mind\" is a song by English singer Ellie Goulding from her third studio album \"Delirium\" (2015).\n[Something in the Way You Move #0] \"Something in the Way You Move\" is a song by English singer and songwriter Ellie Goulding from her third studio album, \"Delirium\" (2015).",
+  "msg_B": "Evidence from reader B:\n[Army (Ellie Goulding song) #0] \"Army\" is a song by English singer and songwriter Ellie Goulding from her third studio album, \"Delirium\" (2015).\n[Delirium (Ellie Goulding album) #0] Delirium is the third studio album by English singer and songwriter Ellie Goulding, released on 6 November 2015 by Polydor Records."
+ },
+ {
+  "qid": "5ae1d32a554299492dc91b9c",
+  "type": "bridge",
+  "method": "summ",
+  "budget": 500,
+  "status": "colocated",
+  "question": "What year did Fifty Shades of Grey release?",
+  "gold": "2011",
+  "pred": "2015",
+  "missing": [
+   "Fifty Shades (novel series)#0",
+   "Fifty Shades Freed#0"
+  ],
+  "category": "both gold docs incomplete",
+  "msg_A": "Evidence from reader A:\n\"Fifty Shades of Grey\" was published in 2011, as stated in the novel series evidence: the trilogy consists of \"Fifty Shades of Grey\" (2011), \"Fifty Shades Darker\" and \"Fifty Shades Freed\" (2012) [Fifty Shades (novel series) #1]. The first and third volumes, \"Fifty Shades of Grey\" and \"Fifty Shades Freed\", were published in 2011 and 2012 [Fifty Shades Darker #2]. Separately, a film titled \"Fifty Shades of Grey\" is dated 2015: \"I Know You\" was recorded by Skylar Grey for the soundtrack to the film \"Fifty Shades of Grey\" (2015) [I Know You #0], and it was released as the second promotional single from the \"Fifty Shades of Grey\" soundtrack on February 3, 2015 [I Know You #2].",
+  "msg_B": "Evidence from reader B:\nThe \"Fifty Shades\" film series includes \"Fifty Shades of Grey,\" followed by \"Fifty Shades Darker\" and \"Fifty Shades Freed.\" \"Fifty Shades Darker\" is the second film in the series and is the sequel to the 2015 film \"Fifty Shades of Grey\" [Fifty Shades Darker (film) #1]. \"Fifty Shades Freed\" is the final film in the trilogy and a sequel to \"Fifty Shades of Grey\" (2015) and \"Fifty Shades Darker\" (2017) [Fifty Shades Freed (film) #1]. Both sources identify \"Fifty Shades of Grey\" with the year 2015."
+ },
+ {
+  "qid": "5adf860e5542993344016cbc",
+  "type": "bridge",
+  "method": "summ",
+  "budget": 250,
+  "status": "colocated",
+  "question": "During which years was the model of car, featured on the cover of Earth's \"Pentastar: In the Style of Demons\" manufactured?",
+  "gold": "1964 to 1974",
+  "pred": "1964\u20131974",
+  "missing": [
+   "Pentastar: In the Style of Demons#0"
+  ],
+  "category": "bridge: bridge-entity doc incomplete",
+  "msg_A": "Evidence from reader A:\n(none)",
+  "msg_B": "Evidence from reader B:\nThe cover of Earth's *Pentastar: In the Style of Demons* depicts a \"Sassy Grass Green\" Plymouth Barracuda with a hockey-stick decal reading \"Earth\" [Pentastar: In the Style of Demons #4]. The Plymouth Barracuda is a two-door car manufactured by Plymouth across the 1964 to 1974 model years [Plymouth Barracuda #0]."
+ },
+ {
+  "qid": "5ae0968955429924de1b7105",
+  "type": "bridge",
+  "method": "summ",
+  "budget": 500,
+  "status": "colocated",
+  "question": "When was the rock band to which Pre-Creedence name was changed active? ",
+  "gold": "1960s and early 1970s",
+  "pred": "1964\u20131971",
+  "missing": [],
+  "category": "all support kept",
+  "msg_A": "Evidence from reader A:\nShe was an all-female American garage rock band from Sacramento, California, active between 1964 and 1971 [She (American band) #0]. Originally called the Id, the band later changed its name to the Hairem, where its members recorded several tracks that remained unissued for many years [She (American band) #1]. As the decade passed, they incorporated psychedelic influences and eventually changed their name to She [She (American band) #2].",
+  "msg_B": "Evidence from reader B:\nThe rock band whose name was changed to Creedence Clearwater Revival (CCR) in 1968 was The Golliwogs [Pre-Creedence #0]. Creedence Clearwater Revival, often abbreviated Creedence or CCR, was an American rock band active in the late 1960s and early 1970s [Creedence Clearwater Revival #0]. The compilation album Pre-Creedence by The Golliwogs was released in 1975, after the band had disbanded [Pre-Creedence #1]."
+ },
+ {
+  "qid": "5a79f37a5542996a35c17045",
+  "type": "bridge",
+  "method": "summ",
+  "budget": 250,
+  "status": "split",
+  "question": "Butautas tried to depose his uncle who between which years ?",
+  "gold": "from 1345 to 1377",
+  "pred": "1345\u20131377",
+  "missing": [],
+  "category": "all support kept",
+  "msg_A": "Evidence from reader A:\nButautas is absent from the evidence. Khachik II was Catholicos between 1058 and 1065, succeeding his uncle Peter I [Khachik II of Cilicia #0][Khachik II of Cilicia #1]. Algirdas ruled 1345\u20131377 [Algirdas #1]. Liu Yanzuo's uncle Liu Shouguang captured his father in 909 [Liu Yanzuo #0].",
+  "msg_B": "Evidence from reader B:\nButautas attempted to depose his uncle Algirdas and usurp power in Lithuania, but failed and was forced into exile [Butautas #1]. The evidence does not specify the years of Butautas's attempt. Separately, the Lithuanian Civil War of 1389\u201392 was the second civil conflict between Jogaila and his cousin Vytautas [Lithuanian Civil War (1389\u201392) #0]; Skirgaila proved unpopular and Vytautas attempted to depose him [Lithuanian Civil War (1389\u201392) #3]."
+ },
+ {
+  "qid": "5a7509175542993748c897a3",
+  "type": "bridge",
+  "method": "lr_mmr",
+  "budget": 250,
+  "status": "split",
+  "question": "What group of Elektra Records recording artists are known to be an indie pop band?",
+  "gold": "Saint Motel",
+  "pred": "Fitz and The Tantrums",
+  "missing": [],
+  "category": "all support kept",
+  "msg_A": "Evidence from reader A:\n[Saintmotelevision #1] It was released on October 21, 2016, by Elektra Records.\n[HandClap #0] \"HandClap\" is a song recorded by American indie pop band Fitz and The Tantrums.\n[HandClap #1] The song was released as the lead single from their self-titled album \"Fitz and the Tantrums\" on March 25, 2016 through Elektra Records.",
+  "msg_B": "Evidence from reader B:\n[Saint Motel #0] Saint Motel is an American indie pop band from Los Angeles, whose music has been described as everything from \"dream pop\" to \"indie prog\".\n[The Primitives #0] The Primitives are an English indie pop band from Coventry, best known for their 1988 international hit single \"Crash\".\n[Fitz and The Tantrums #0] Fitz and The Tantrums (FATT) is an American indie pop and neo soul band from Los Angeles that formed in 2008."
+ },
+ {
+  "qid": "5abe044d5542991f661060a7",
+  "type": "bridge",
+  "method": "summ",
+  "budget": 250,
+  "status": "split",
+  "question": "What association did the woman whose museum is located in the Bolling\u2013Gatewood House help found?",
+  "gold": "NAACP",
+  "pred": "National Association for the Advancement of Colored People (NAACP)",
+  "missing": [],
+  "category": "all support kept",
+  "msg_A": "Evidence from reader A:\nIda B. Wells (Ida Bell Wells-Barnett, July 16, 1862 \u2013 March 25, 1931) was an African-American journalist, newspaper editor, suffragist, sociologist, feminist, Georgist, and early Civil Rights Movement leader [Ida B. Wells #0]. She was one of the founders of the National Association for the Advancement of Colored People (NAACP) in 1909 [Ida B. Wells #1]. The evidence does not state that her museum is in the Bolling\u2013Gatewood House.",
+  "msg_B": "Evidence from reader B:\nThe Bolling\u2013Gatewood House is home to the Ida B. Wells-Barnett Museum, named for Ida B. Wells [Bolling\u2013Gatewood House #1]. Separately, Argelia Laya, a 1960s communist guerrilla fighter, later broke from the party to help found the Movement to Socialism (MAS) [Argelia Laya #3]. The evidence does not state that Laya is connected to the Bolling\u2013Gatewood House or its museum."
+ },
+ {
+  "qid": "5a81018755429938b6142287",
+  "type": "bridge",
+  "method": "cos_mmr",
+  "budget": 500,
+  "status": "split",
+  "question": "Who is the fictional head of a British Secret Service division and for which a one-time missionary was the inspiration for?",
+  "gold": "Q",
+  "pred": "Q (James Bond quartermaster), inspired by Charles Fraser-Smith",
+  "missing": [
+   "Q (James Bond)#0"
+  ],
+  "category": "bridge: one doc incomplete (hop unknown)",
+  "msg_A": "Evidence from reader A:\n[Colonel Sun #3] \"Colonel Sun\" centres on the fictional British Secret Service operative James Bond and his mission to track down the kidnappers of M, his superior at the Secret Service.\n[Q (James Bond) #1] Q (standing for Quartermaster as well as a reference to the deceptive Q-ships) is a job title, unlike M, which is a cypher for the character's name.\n[Q (James Bond) #2] He is the head of Q Branch (or later Q Division), the fictional research and development division of the British Secret Service.",
+  "msg_B": "Evidence from reader B:\n[Charles Fraser-Smith #0] Charles Fraser-Smith (26 January 1904 \u2013 9 November 1992) was an author and one-time missionary who is widely credited as being the inspiration for Ian Fleming's James Bond quartermaster Q.\n[Charles Fraser-Smith #1] During World War II, Fraser-Smith worked for the Ministry of Supply, fabricating equipment nicknamed \"Q-devices\" (after Q-ships) for SOE agents operating in occupied Europe.\n[Kingsman (franchise) #0] Kingsman is a British-American media franchise focused on the fictional organisation \"Kingsman\", which originally appeared in a UK-made spy action-comedy comic book series written by Mark Millar and Dave Gibbons, colored by Angus McKie, edited by Nicole Wiley Boose, published by Icon Comics, an imprint of American published Marvel Comics.\n[Kingsman (franchise) #2] The first volume of the series was originally known simply as The Secret Service and was rebranded to tie-in with the The comic series is set in Mark Millar's shared universe, the \"Millarverse\"; with the celebrity kidnappings taking place in \"Kingsman\" Vol."
+ },
+ {
+  "qid": "5a8e07185542995085b37389",
+  "type": "bridge",
+  "method": "summ",
+  "budget": 250,
+  "status": "split",
+  "question": "Private Music signed the drummer who was part of which English group?",
+  "gold": "Beatles",
+  "pred": "The Police",
+  "missing": [
+   "Private Music#2"
+  ],
+  "category": "bridge: bridge-entity doc incomplete",
+  "msg_A": "Evidence from reader A:\nPrivate Music signed drummer Andy Summers [Private Music #1]. The evidence does not state which English group he was part of; it only lists him among artists Baumann signed, alongside Yanni, Suzanne Ciani, Patrick O'Hearn, Leo Kottke, and Tangerine Dream [Private Music #1].",
+  "msg_B": "Evidence from reader B:\nRingo Starr (Richard Starkey, born 7 July 1940) is an English drummer, singer, songwriter and actor who gained worldwide fame as the drummer for the Beatles [Ringo Starr #0]. The evidence does not state that Private Music signed him or name any English group linked to a Private Music signing."
+ },
+ {
+  "qid": "5ae470815542996836b02c9f",
+  "type": "bridge",
+  "method": "lr_mmr",
+  "budget": 250,
+  "status": "split",
+  "question": "What was the nickname of the English monarch that Petruccio Ubaldini presented one of his books?",
+  "gold": "The Virgin Queen",
+  "pred": "Gloriana",
+  "missing": [
+   "Petruccio Ubaldini#1"
+  ],
+  "category": "bridge: bridge-entity doc incomplete",
+  "msg_A": "Evidence from reader A:\n[Petruccio Ubaldini #0] Petruccio Ubaldini (ca.1524\u2013ca.1600) was an Italian (\"Tuscan\") mercenary soldier for Henry VIII (1545\u201347) and in Edward VI's Scottish war (1549) a calligraphist and illuminator on vellum, who was working in England in the reign of Queen Elizabeth, and seems to have enjoyed the favor of the Court.",
+  "msg_B": "Evidence from reader B:\n[Elizabeth I of England #0] Elizabeth I (7 September 1533 \u2013 24 March 1603) was Queen of England and Ireland from 17 November 1558 until her death.\n[Elizabeth I of England #1] Sometimes called The Virgin Queen, Gloriana or Good Queen Bess, Elizabeth was the last monarch of the House of Tudor."
+ },
+ {
+  "qid": "5abd957a5542996e802b47eb",
+  "type": "bridge",
+  "method": "lr_mmr",
+  "budget": 500,
+  "status": "colocated",
+  "question": "The most popular temple in terms of attractions is located in what part of the city?",
+  "gold": "western part of Guwahati city",
+  "pred": "Zhongshan District",
+  "missing": [
+   "Mahamaya Dham#1"
+  ],
+  "category": "bridge: bridge-entity doc incomplete",
+  "msg_A": "Evidence from reader A:\n[Kushak #9] There are temple of sidda baba at bank of Yamuna river, it is a popular temple in this area,the people of kushak area come to pray to sidda baba .\n[Kamakhya Temple #1] It is one of the oldest of the 51 Shakti Pithas. Situated on the Nilachal Hill in western part of Guwahati city in Assam, India, it is the main temple in a complex of individual temples dedicated to the ten Mahavidyas: Kali, Tara, Sodashi, Bhuvaneshwari, Bhairavi, Chhinnamasta, Dhumavati, Bagalamukhi, Matangi and Kamala.\n[Mahamaya Dham #0] Mahamaya Dham or Mahamaya (supreme illusion) Temple of Bogribari, about 30 km east from Dhubri town and 10 km west from Bilasipara town, is regarded as a greatest Shakti Peethas for Hindu pilgrims in Lower Assam, India.",
+  "msg_B": "Evidence from reader B:\n[Sundarpur, Mahottari #3] there is a popular temple mangalnath BaBa which is located in the perfect area,the care taker of this temple is mahanth .\n[Khambi, Palwal #4] Mathuradas Baba Mandir is very popular temple in village.\n[Ghansikuwa #1] At the time of the 1991 Nepal census it had a population of 6573 people living in 1264 individual households.It is named after the place Ghanshikuwa which named after a pond made by ghasi.The famous cities of this VDC includes Kamalbari,Ghanshikuwa,Deurali,Chabdibarahi,Chirkanne and so on.The popular temple chabdi barahi is also partially located here.\n[Hsing Tian Kong #0] Hsing Tian Kong (; also Xingtian Temple or Xingtian Gong) is a popular temple in Zhongshan District, Taipei, Taiwan.\n[Hsing Tian Kong #2] This temple is situated on a street corner near the center of the city."
+ },
+ {
+  "qid": "5a7509175542993748c897a3",
+  "type": "bridge",
+  "method": "cos",
+  "budget": 250,
+  "status": "split",
+  "question": "What group of Elektra Records recording artists are known to be an indie pop band?",
+  "gold": "Saint Motel",
+  "pred": "Fitz and The Tantrums",
+  "missing": [
+   "Saint Motel#0"
+  ],
+  "category": "bridge: one doc incomplete (hop unknown)",
+  "msg_A": "Evidence from reader A:\n[Saintmotelevision #1] It was released on October 21, 2016, by Elektra Records.\n[HandClap #0] \"HandClap\" is a song recorded by American indie pop band Fitz and The Tantrums.\n[HandClap #1] The song was released as the lead single from their self-titled album \"Fitz and the Tantrums\" on March 25, 2016 through Elektra Records.",
+  "msg_B": "Evidence from reader B:\n[The Primitives #0] The Primitives are an English indie pop band from Coventry, best known for their 1988 international hit single \"Crash\".\n[Fitz and The Tantrums #4] The band signed to their current label Elektra Records in early 2013 and went on to release their sophomore LP, \"More Than Just a Dream,\" on May 7, 2013.\n[The Pooh Sticks #0] The Pooh Sticks were an indie pop band from Swansea, Wales recording between 1988 and 1995."
+ },
+ {
+  "qid": "5ab4eecb55429942dd415faa",
+  "type": "comparison",
+  "method": "cos",
+  "budget": 250,
+  "status": "split",
+  "question": "Did the band Daniel Amos experiment with the same genre of music performed by Digital Summer?",
+  "gold": "no",
+  "pred": "yes",
+  "missing": [
+   "Daniel Amos#0"
+  ],
+  "category": "one comparison entity incomplete",
+  "msg_A": "Evidence from reader A:\n[Digital Summer #0] Digital Summer is an American hard rock band from Phoenix, Arizona, formed in 2006.\n[Daniel Amos (album) #0] Daniel Amos is the self-titled debut album by Christian rock band Daniel Amos.\n[Daniel Amos (album) #3] It is typical of the country rock sound the band performed in the mid-1970s before their switch to alternative rock in the early 1980s.\n[Shotgun Angel #0] Shotgun Angel is the second album by Christian rock band Daniel Amos, released in 1977.",
+  "msg_B": "Evidence from reader B:\n[\u00a1Alarma! (album) #3] Chronicles\" series and one of the earliest records in the Christian alternative rock genre.\n[Daniel Amos #2] Over the band's career, they have experimented with country rock, rock, new wave, and alternative rock.\n[Horrendous Disc #3] The album is noted as a departure from the band's early country rock sound."
+ },
+ {
+  "qid": "5a7509175542993748c897a3",
+  "type": "bridge",
+  "method": "cos_mmr",
+  "budget": 250,
+  "status": "split",
+  "question": "What group of Elektra Records recording artists are known to be an indie pop band?",
+  "gold": "Saint Motel",
+  "pred": "Fitz and The Tantrums",
+  "missing": [
+   "Saint Motel#0"
+  ],
+  "category": "bridge: one doc incomplete (hop unknown)",
+  "msg_A": "Evidence from reader A:\n[Saintmotelevision #1] It was released on October 21, 2016, by Elektra Records.\n[HandClap #0] \"HandClap\" is a song recorded by American indie pop band Fitz and The Tantrums.\n[HandClap #1] The song was released as the lead single from their self-titled album \"Fitz and the Tantrums\" on March 25, 2016 through Elektra Records.",
+  "msg_B": "Evidence from reader B:\n[The Primitives #0] The Primitives are an English indie pop band from Coventry, best known for their 1988 international hit single \"Crash\".\n[Fitz and The Tantrums #4] The band signed to their current label Elektra Records in early 2013 and went on to release their sophomore LP, \"More Than Just a Dream,\" on May 7, 2013.\n[The Pooh Sticks #0] The Pooh Sticks were an indie pop band from Swansea, Wales recording between 1988 and 1995."
+ },
+ {
+  "qid": "5a7cc50e554299452d57ba3e",
+  "type": "comparison",
+  "method": "lr_mmr",
+  "budget": 250,
+  "status": "colocated",
+  "question": "Which band, Letters to Cleo or Screaming Trees, had more members?",
+  "gold": "Letters to Cleo",
+  "pred": "Screaming Trees",
+  "missing": [
+   "Letters to Cleo#0"
+  ],
+  "category": "one comparison entity incomplete",
+  "msg_A": "Evidence from reader A:\n[Jamboree (Beat Happening album) #1] All songs were produced by Steve Fisk with assistance from Screaming Trees members Mark Lanegan and Gary Lee Conner (who plays a brief guitar solo on \"Midnight a Go-Go\"), except \"Cat Walk,\" produced by Patrick Maley, and \"The This Many Boyfriends Club,\" recorded live by Rich Jensen.\n[Van Conner #1] In 1984 he co-founded the band Screaming Trees with his brother Gary Lee Conner and close friends Mark Lanegan and Mark Pickerel.",
+  "msg_B": "Evidence from reader B:\n[Letters to Cleo #1] The band's members are Kay Hanley, Greg McKenna, Michael Eisenstein, Stacy Jones, Scott Riebling, and later, Tom Polce.\n[Screaming Trees #0] Screaming Trees was an American rock band formed in Ellensburg, Washington in 1985 by vocalist Mark Lanegan, guitarist Gary Lee Conner, bass player Van Conner and drummer Mark Pickerel.\n[Screaming Trees #1] Pickerel had been replaced by Barrett Martin by the time the band reached its most successful period."
+ },
+ {
+  "qid": "5a8a3dd55542995153361360",
+  "type": "comparison",
+  "method": "summ",
+  "budget": 500,
+  "status": "colocated",
+  "question": "Did Nicholas Hytner and Maya Deren work in the same role in the film industry?",
+  "gold": "no",
+  "pred": "yes",
+  "missing": [
+   "Maya Deren#1"
+  ],
+  "category": "one comparison entity incomplete",
+  "msg_A": "Evidence from reader A:\nMaya Deren is identified as an avant garde filmmaker [In the Mirror of Maya Deren #0] and as the writer, director, and star of the 1944 experimental film At Land [At Land #0]. She is also referred to as the wife of Teiji Ito [Teiji Ito #2]. The evidence contains no information about Nicholas Hytner, his role in the film industry, or any comparison between him and Maya Deren. Therefore, the evidence does not establish whether Nicholas Hytner and Maya Deren worked in the same role in the film industry.",
+  "msg_B": "Evidence from reader B:\nMaya Deren (born Eleanora Derenkowskaia, April 29, 1917 \u2013 October 13, 1961) was a Russian-American filmmaker and a leading American experimental filmmaker and promoter of the avant-garde in the 1940s\u20131950s [Maya Deren #0]. Nicholas Hytner (born 7 May 1956) is an English theatre director, film director, and film producer [Nicholas Hytner #0]. Deren is described as a filmmaker; Hytner is described as a theatre director, film director, and film producer [Maya Deren #0][Nicholas Hytner #0]."
+ },
+ {
+  "qid": "5ade5a645542997c77adee0d",
+  "type": "comparison",
+  "method": "trunc",
+  "budget": 250,
+  "status": "colocated",
+  "question": "Which city is at coastal county-level, Wenling or Ruili?",
+  "gold": "Wenling",
+  "pred": "Ruili",
+  "missing": [
+   "Wenling#0"
+  ],
+  "category": "one comparison entity incomplete",
+  "msg_A": "Evidence from reader A:\n[Dali\u2013Ruili Railway #1] The line is slated to run 336.39 km from Dali in central Yunnan to Ruili in southwestern Yunnan on the border with Myanmar.\n[Dali\u2013Ruili Railway #4] Cities and towns along route include Dali, Yangbi Yi Autonomous County, Yongping County, Baoshan, Mang City (also known as Mangshi or Dehong) and Ruili.",
+  "msg_B": "Evidence from reader B:\n[Ruili #0] Ruili (; Burmese: \u101b\u103d\u103e\u1031\u101c\u102e ; Thai: \u0e40\u0e21\u0e37\u0e2d\u0e07\u0e21\u0e32\u0e27 ) is a county-level city of Dehong Prefecture, in the west of Yunnan province, People's Republic of China.\n[Dongtai #0] Dongtai () is a coastal county-level city under the administration of Yancheng, Jiangsu province, China."
+ }
+]

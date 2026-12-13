@@ -1,0 +1,294 @@
+\documentclass[11pt]{article}
+\usepackage[final]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+
+\newcommand{\repourl}{\url{https://github.com/gaigai2002/evidence-selection-mqa}}
+
+\title{Evidence Selection for Efficient Multi-Agent Question Answering}
+
+\author{Zelin Gai \\
+  UIN: 01331866 \\
+  Old Dominion University}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In LLM-based multi-agent question answering, reader agents that see different documents must decide what evidence to send to an answering agent, and the size of these messages is a natural place to save cost. We study this choice in a controlled two-reader, one-answerer system on HotpotQA (distractor setting). Each reader sees a seeded, disjoint half of the context, extracts verbatim evidence sentences, and must fit its message into half of a fixed communication budget. We compare source-order truncation, cosine-similarity selection, question-focused LLM summarization, and a lightweight learned relevance scorer combined with maximal marginal relevance (MMR), at budgets from 100 to 2,000 tokens, on 1,000 development questions $\times$ 3 partition seeds. A closed-book control shows that 42.6 of the uncapped system's 77.7 F1 come from parametric knowledge, so we also report the share of the \emph{evidence gain} each method keeps. Summarization keeps 97\% of the evidence gain at 100 tokens versus 33--48\% for extractive selectors, but its extra calls make it 1.4--1.6$\times$ more expensive end to end. The learned scorer ranks raw sentences better than cosine (AUC 0.919 vs.\ 0.895) yet brings no reliable gain after an LLM reader has already filtered the evidence, and the tuned MMR penalty is zero. Failures are driven by losing the answer-bearing second-hop fact of bridge questions.
+\end{abstract}
+
+\section{Introduction}
+
+Multi-agent systems built from large language models (LLMs) often divide a long input among several agents and let them communicate in natural language \citep{zhang2024chain,du2024debate}. Communication is not free: every token an agent sends is a token another agent must read, and recent work prunes redundant messages in agent graphs to save cost \citep{zhang2024cut}. A complementary question is what should be inside a message. When a reader agent has found evidence for a question, how much of it must reach the agent that answers, and which selection rule keeps the facts that matter?
+
+Multi-hop question answering is a demanding test of this question. In HotpotQA \citep{yang2018hotpotqa}, answering a \emph{bridge} question requires combining a fact about an intermediate entity with a fact about the answer, and a \emph{comparison} question requires attribute values for two entities. If evidence is split across readers and compressed independently, a single dropped sentence can break the reasoning chain. Prompt-compression methods \citep{jiang2023llmlingua,jiang2024longllmlingua,pan2024llmlingua2} and context compressors for retrieval-augmented generation \citep{xu2024recomp} show that inputs can often be shortened substantially, but they are rarely evaluated inside a multi-agent pipeline where evidence is distributed and where the cost of producing the compressed message is also counted.
+
+This report presents a controlled study of evidence selection in a fixed two-reader, one-answerer system (Figure~\ref{fig:arch}). The agent graph, the models, the prompts, the candidate pool and the evidence order are held fixed; only the rule that chooses which evidence is transmitted changes. We ask four research questions:
+\begin{itemize}\setlength\itemsep{0pt}
+\item \textbf{RQ1}: How do similarity-based selection, summarization, and learned relevance with redundancy reduction affect EM, F1, supporting-fact retention, and total inference cost at different communication budgets?
+\item \textbf{RQ2}: What is the smallest tested budget at which each method stays within one F1 point of uncompressed evidence, and how does this differ between bridge and comparison questions?
+\item \textbf{RQ3}: How much do learned relevance and redundancy reduction each contribute?
+\item \textbf{RQ4}: Which omitted facts are associated with failures, and does it matter whether the supporting documents are split between readers or held by one?
+\end{itemize}
+
+Our main findings are: (i) LLM readers already compress the evidence to about 250 tokens, so budgets above 500 tokens rarely bind; (ii) a closed-book control is essential, because the answering model scores 42.6 F1 with no evidence at all; (iii) question-focused summarization preserves almost all of the evidence gain down to 100 tokens but \emph{increases} end-to-end API cost; (iv) a learned relevance scorer with MMR does not beat plain cosine similarity once an LLM reader has filtered the pool, although it helps when selecting from raw paragraphs; and (v) losing the answer-bearing second-hop sentence, not the bridge-entity sentence, is what breaks multi-hop answers.
+
+\section{Literature Survey}
+
+\paragraph{Multi-hop QA and supporting facts.} HotpotQA \citep{yang2018hotpotqa} provides multi-hop questions over Wikipedia with sentence-level supporting-fact annotations, which make it possible to measure exactly which evidence survives a pipeline. Strong supervised systems first select relevant paragraphs and sentences and then read them \citep{groeneveld2020simple}. A known caveat is that many HotpotQA questions can be answered without genuinely composing both hops \citep{min2019compositional,chen2019understanding}; harder benchmarks such as MuSiQue were built to reduce such shortcuts \citep{trivedi2022musique}. This motivates our closed-book control and our analysis of which hop's evidence matters.
+
+\paragraph{Relevance and redundancy.} Maximal marginal relevance \citep{carbonell1998mmr} greedily selects items that are relevant to a query and dissimilar to items already chosen, and is a standard baseline for extractive summarization and diverse retrieval. Dense sentence encoders \citep{reimers2019sbert,xiao2023cpack} provide cheap similarity estimates that can serve as relevance scores or as features for a learned scorer.
+
+\paragraph{Prompt and context compression.} Selective Context \citep{li2023selective} prunes low-information tokens using a language model's self-information. LLMLingua and LongLLMLingua \citep{jiang2023llmlingua,jiang2024longllmlingua} perform coarse-to-fine, question-aware compression of long prompts, and LLMLingua-2 \citep{pan2024llmlingua2} distills compression into a token classifier. RECOMP \citep{xu2024recomp} trains extractive and abstractive compressors for retrieved documents. These methods operate on a single prompt; we instead study compression \emph{inside} each agent of a distributed pipeline, select whole sentences so that provenance is preserved, and count the cost of producing compressed messages.
+
+\paragraph{Position effects.} \citet{liu2024lost} show that LLMs use information at the start and end of long contexts better than in the middle. We therefore keep evidence in a fixed source order across methods, so that selection effects are not confused with ordering effects.
+
+\paragraph{Communication in multi-agent LLM systems.} Multi-agent debate improves factuality by exchanging answers among agents \citep{du2024debate}, and Chain-of-Agents passes summaries between worker agents to process long inputs \citep{zhang2024chain}. AgentPrune \citep{zhang2024cut} prunes redundant edges and messages in a spatial-temporal agent graph. Our work keeps the graph fixed and varies the content of each message, measuring both communication and end-to-end cost.
+
+\paragraph{LLM-as-a-judge.} Evaluating whether an abstractive summary preserves a fact requires semantic judgment. LLM judges correlate reasonably with humans on many tasks but have known biases \citep{zheng2023judging}; we therefore use a judge stronger than the summarizer and calibrate it on messages whose ground truth is known.
+
+\section{System Architecture, Models and Baselines}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, minimum height=0.75cm, inner sep=2pt},
+  arr/.style={-{Latex[length=1.6mm]}, thin}]
+\node[box, minimum width=1.3cm] (q) {Question +\\10 paragraphs};
+\node[box, right=0.45cm of q, yshift=0.65cm, minimum width=1.55cm] (ra) {Reader A\\(5 paras)};
+\node[box, right=0.45cm of q, yshift=-0.65cm, minimum width=1.55cm] (rb) {Reader B\\(5 paras)};
+\node[box, right=0.35cm of ra, minimum width=1.35cm, fill=gray!10] (sa) {Select /\\compress $\le B/2$};
+\node[box, right=0.35cm of rb, minimum width=1.35cm, fill=gray!10] (sb) {Select /\\compress $\le B/2$};
+\node[box, right=0.4cm of sa, yshift=-0.65cm, minimum width=1.1cm] (ans) {Answering\\agent};
+\draw[arr] (q.east) -- ++(0.2,0) |- (ra.west);
+\draw[arr] (q.east) -- ++(0.2,0) |- (rb.west);
+\draw[arr] (ra) -- (sa);
+\draw[arr] (rb) -- (sb);
+\draw[arr] (sa.east) -- ++(0.15,0) |- (ans.west);
+\draw[arr] (sb.east) -- ++(0.15,0) |- (ans.west);
+\end{tikzpicture}
+\caption{The fixed two-reader, one-answerer system. Readers return verbatim sentences with document titles and sentence ids; selection or compression happens inside each reader before transmission, under half of the total budget $B$. Only the shaded step differs across methods.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Task setup}
+We use the HotpotQA distractor setting \citep{yang2018hotpotqa}: each question comes with ten Wikipedia paragraphs, two of which contain the annotated supporting sentences. We evaluate on a fixed random sample of 1,000 development questions (785 bridge, 215 comparison; sampling seed 13). For each question and each of three partition seeds, the ten paragraphs are split uniformly at random into two disjoint sets of five, one per reader. Supporting-fact labels are never used to form these partitions; they are used only for training the scorer, for evaluation, and for a separate diagnostic (\S\ref{sec:rq4}).
+
+\subsection{Agents}
+All three roles use the same LLM, DeepSeek \texttt{deepseek-chat} in non-thinking mode (served as DeepSeek-V4.1-Flash; \citealp{deepseek2026api}), with temperature 0 and prompts that are identical across methods.
+
+\paragraph{Readers.} A reader receives the question and its five paragraphs with numbered sentences and returns a JSON list of (title, sentence id) pairs for every sentence that could help, including facts about intermediate entities and comparison attributes. The ids are mapped back to the original sentences, so transmitted evidence is always verbatim. Each reader's extraction is computed once per (question, partition) and charged once per simulated run.
+
+\paragraph{Messages and budgets.} A message is a header line (\texttt{Evidence from reader A:}) followed by one line per record, \texttt{[Title \#id] sentence}. Each reader receives half of the total budget $B \in \{100, 175, 250, 500, 1000, 2000\}$, and the budget counts every token of the serialized message, including header, ids and newlines, under the DeepSeek-V3 tokenizer. Selected records are always emitted in source order (reader A, then reader B), so only membership varies across methods.
+
+\paragraph{Answering agent.} The answering agent sees only the question and the two messages and returns a short answer in JSON.
+
+\subsection{Evidence-sharing methods}
+
+\paragraph{All evidence (reference).} Every extracted sentence is sent, without a cap.
+\paragraph{Truncation.} The longest source-order prefix of the reader's records that fits the budget.
+\paragraph{Cosine similarity.} Records are ranked by the cosine similarity between the question and the sentence under \texttt{bge-small-en-v1.5} \citep{xiao2023cpack}, with sentences embedded as ``Title: sentence''. Whole records are added greedily in rank order, skipping any record that no longer fits.
+\paragraph{Summarization.} One additional LLM call per reader writes a question-focused summary of the reader's records, citing sources as \texttt{[Title \#n]} and targeting at most $B/2$ tokens. If the summary is too long, the summarizer is asked to rewrite it with a word target scaled by the ratio of the limit to the current length, up to three times; only then is it hard-truncated. All summarizer calls, including rewrites, are charged.
+\paragraph{Logistic relevance + MMR (proposed).} A logistic-regression scorer estimates $p(\text{supporting}\mid q, s)$ from frozen embedding features $[\mathbf{q}\odot\mathbf{s};\,|\mathbf{q}-\mathbf{s}|;\,\mathbf{s};\,\cos(\mathbf{q},\mathbf{s})]$. Records are selected greedily by
+\begin{equation}
+\arg\max_{s \notin S}\; p(s) - \lambda \max_{t\in S} \cos(\mathbf{s},\mathbf{t}),
+\end{equation}
+restricted to records that fit the remaining budget \citep{carbonell1998mmr}. Redundancy reduction is local to each reader.
+\paragraph{Ablations.} \emph{Logistic only} sets $\lambda=0$; \emph{cosine+MMR} replaces $p(s)$ by cosine similarity, with its own tuned $\lambda$.
+\paragraph{Closed-book control.} The answering agent with both messages set to ``(none)''. It measures what the model answers from parametric knowledge.
+
+\subsection{Training and tuning}
+The scorer is trained only on training-set data: 8,000 ``hard'' training questions (332k sentences, 5.8\% positive) with supporting-fact labels; the regularization constant is chosen on a disjoint set of 300 training questions, where it reaches AUC 0.919 and average precision 0.533 (cosine alone: 0.895 and 0.440). The MMR penalty $\lambda \in \{0, 0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1.0, 1.5\}$ is tuned per budget on the same 300 questions, using the readers' actual candidate pools and maximizing the proportion of questions that keep all supporting sentences. Embedding the training sentences takes 32 minutes on four CPU cores, fitting takes 5 seconds, and selecting for all 37k conditions of one seed takes about 20 seconds; no GPU is needed.
+
+\subsection{Metrics and statistics}
+We report official HotpotQA EM and F1; supporting-sentence recall and the proportion of questions retaining \emph{all} annotated support (\emph{full support}); transmitted tokens; total input and output tokens across readers, summarizers and the answerer; and API cost at DeepSeek list prices (\$0.30 per million input tokens, \$0.006 per million cached input tokens, \$1.20 per million output tokens at peak hours; \citealp{deepseek2026api}). Because the closed-book control is strong, we also report the \emph{evidence gain kept}, $(\mathrm{F1}-\mathrm{F1}_{\text{closed}})/(\mathrm{F1}_{\text{all}}-\mathrm{F1}_{\text{closed}})$. Metrics are averaged over the three seeds per question, and differences are tested with paired bootstrap 95\% confidence intervals over questions (10,000 resamples; \citealp{efron1994bootstrap}).
+
+\section{Evaluation}
+
+\subsection{Main results (RQ1)}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{llrrrrrrrl}
+\toprule
+Method & $B$ & EM & F1 & Gain kept & SF rec. & Full sup. & Sent tok & \$/1k q & $\Delta$F1 vs.\ all [95\% CI] \\
+\midrule
+Closed book & 0 & 32.8 & 42.6 & 0\% & -- & -- & 0 & 0.06 & -- \\
+All evidence & $\infty$ & 61.4 & 77.7 & 100\% & 91.1 & 78.0 & 250 & 0.81 & -- \\
+\midrule
+\multirow{4}{*}{Truncation} & 100 & 42.0 & 54.3 & 33\% & 23.3 & 3.1 & 52 & 0.75 & $-23.4$ [$-25.7$, $-21.2$] \\
+ & 175 & 52.0 & 66.3 & 68\% & 52.8 & 23.9 & 113 & 0.77 & $-11.4$ [$-13.0$, $-9.7$] \\
+ & 250 & 57.0 & 72.5 & 85\% & 71.2 & 46.3 & 163 & 0.79 & $-5.2$ [$-6.3$, $-4.1$] \\
+ & 500 & 61.2 & 77.4 & 99\% & 89.3 & 74.8 & 236 & 0.81 & $-0.3$ [$-0.6$, $-0.0$] \\
+\midrule
+\multirow{4}{*}{Cosine} & 100 & 46.2 & 59.6 & 48\% & 37.5 & 7.8 & 65 & 0.76 & $-18.1$ [$-20.2$, $-16.0$] \\
+ & 175 & 55.1 & 69.9 & 78\% & 66.2 & 36.7 & 121 & 0.77 & $-7.8$ [$-9.4$, $-6.4$] \\
+ & 250 & 58.0 & 73.9 & 89\% & 79.9 & 57.5 & 169 & 0.79 & $-3.7$ [$-4.8$, $-2.7$] \\
+ & 500 & 61.3 & 77.6 & 100\% & 90.4 & 76.5 & 237 & 0.81 & $-0.1$ [$-0.4$, $+0.1$] \\
+\midrule
+\multirow{4}{*}{Summarization} & 100 & 60.5 & 76.7 & 97\% & 80.8$^\dagger$ & 61.5$^\dagger$ & 81 & 1.29 & $-1.0$ [$-1.9$, $+0.0$] \\
+ & 175 & 61.1 & 77.3 & 99\% & 84.3$^\dagger$ & 67.7$^\dagger$ & 125 & 1.13 & $-0.4$ [$-1.3$, $+0.5$] \\
+ & 250 & 61.9 & 78.1 & 101\% & 86.0$^\dagger$ & 69.7$^\dagger$ & 165 & 1.21 & $+0.4$ [$-0.5$, $+1.3$] \\
+ & 500 & 61.6 & 77.7 & 100\% & 86.6$^\dagger$ & 72.0$^\dagger$ & 245 & 1.26 & $+0.0$ [$-0.8$, $+0.8$] \\
+\midrule
+\multirow{4}{*}{Logistic + MMR} & 100 & 46.0 & 59.4 & 48\% & 37.2 & 7.6 & 65 & 0.76 & $-18.3$ [$-20.4$, $-16.2$] \\
+ & 175 & 55.2 & 70.0 & 78\% & 66.0 & 36.8 & 122 & 0.77 & $-7.7$ [$-9.2$, $-6.2$] \\
+ & 250 & 59.0 & 74.5 & 91\% & 80.2 & 58.3 & 169 & 0.79 & $-3.2$ [$-4.3$, $-2.2$] \\
+ & 500 & 61.2 & 77.6 & 100\% & 90.4 & 76.6 & 237 & 0.81 & $-0.1$ [$-0.4$, $+0.2$] \\
+\bottomrule
+\end{tabular}
+\caption{Main results on 1,000 HotpotQA development questions, averaged over three partition seeds. \emph{Gain kept}: share of the evidence-attributable F1 gain over the closed-book control. \emph{SF rec.}/\emph{Full sup.}: supporting-sentence recall and percentage of questions keeping all support. \emph{\$/1k q}: API cost per 1,000 questions at peak list prices without caching. $^\dagger$For summaries, retention is judged by DeepSeek V4 Pro on all seed-0 questions (\S\ref{sec:audit}); the citation-based values are 80.5/87.5/89.3/91.0 and 59.3/71.3/74.3/77.8. At $B\ge1000$ all extractive methods equal the uncapped baseline.}
+\label{tab:main}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/f1_budget.pdf}
+\caption{Answer F1 versus communication budget (mean over 3 seeds). The shaded region marks budgets that bind in fewer than 0.3\% of runs.}
+\label{fig:budget}
+\end{figure}
+
+Table~\ref{tab:main} and Figure~\ref{fig:budget} summarize the results.
+
+\paragraph{Readers already compress.} Without a cap, the two readers transmit 250 tokens on average (90th percentile 417): they forward about 2.75 sentences each and drop 11.2\% of gold supporting sentences during extraction, leaving 78.0\% of questions with complete support. The budget binds in 98\% of runs at 100 tokens, 85\% at 175, 64\% at 250, 13\% at 500, 0.2\% at 1,000 and never at 2,000, so differences between methods are confined to $B\le500$.
+
+\paragraph{Evidence matters less than raw F1 suggests.} The closed-book control reaches 42.6 F1 (35.9 on bridge, 67.1 on comparison questions). Only 35.1 F1 points of the uncapped system are attributable to evidence, which is why we report the share of that gain each method keeps.
+
+\paragraph{Ranking beats truncation; summarization beats ranking.} At $B\le250$ every relevance-based selector outperforms truncation (e.g., logistic+MMR vs.\ truncation at 250 tokens: $+1.9$ F1 [$+0.8$, $+3.1$], $+11.9$ points of full support). Summarization is far more robust: at 100 tokens it keeps 97\% of the evidence gain versus 48\% for cosine ($+17.2$ F1 [$+15.0$, $+19.3$]), and it remains within one F1 point of the uncapped baseline at every budget. With rewriting, only 3.8\% of 100-token reader summaries still had to be hard-truncated (56.5\% without rewriting), and F1 at 100 tokens rose from 76.0 to 76.7, so the result is not an artifact of truncation.
+
+\paragraph{Communication savings are not cost savings.} Reader extraction dominates cost (about 1,890 input and 98 output tokens per question). Extractive selection at 100 tokens therefore saves only 6\% of API cost while losing over half of the evidence gain. Summarization reduces transmitted tokens but adds two LLM calls whose output tokens are four times as expensive as input, raising cost to 1.4--1.6$\times$ that of sharing all evidence (Figure~\ref{fig:cost}). No method reduces end-to-end cost by more than about 7\% in this system; message compression pays off only when the receiving side is expensive.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/f1_cost.pdf}
+\caption{Answer F1 versus API cost per 1,000 questions for $B\le500$ (numbers mark budgets). Summarization is the most accurate under tight budgets and also the most expensive.}
+\label{fig:cost}
+\end{figure}
+
+\subsection{Budget thresholds by question type (RQ2)}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Method & All & Bridge & Comparison \\
+\midrule
+Truncation & 500 / 500 & 500 / 500 & 500 / 500 \\
+Cosine & 500 / 500 & 500 / 500 & 250 / 500 \\
+Summarization & 100 / 250 & 175 / 250 & 100 / 100 \\
+Logistic+MMR & 500 / 500 & 500 / 500 & 250 / 500 \\
+\bottomrule
+\end{tabular}
+\caption{Smallest budget within one F1 point of the uncapped baseline: by mean difference / by the lower bound of the 95\% CI.}
+\label{tab:rq2}
+\end{table}
+
+Table~\ref{tab:rq2} gives the smallest tested budget at which each method stays within one F1 point of the uncapped baseline. Extractive methods need 500 tokens overall; summarization needs 100--175 by mean and 250 by the stricter CI criterion. Comparison questions appear more tolerant to compression (250 vs.\ 500 tokens for the extractive selectors), but the closed-book control explains most of this: evidence is worth only about 13 F1 points on comparison questions versus 41 on bridge questions. As a share of the evidence gain, comparison questions are no more robust at 100 tokens (logistic+MMR keeps 47\% vs.\ 48\%) and only moderately more robust at 175 tokens (89\% vs.\ 77\%).
+
+\subsection{Ablations (RQ3)}
+
+\begin{table}[t]
+\centering
+\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+$B$ & $-$MMR & $-$learned rel. & Full-pool diag. \\
+\midrule
+100 & $0.0$ ($\lambda{=}0$) & $-0.2$ [$-1.0$, $0.5$] & $-0.4$ [$-1.3$, $0.5$] \\
+175 & $0.0$ [$-0.1$, $0.2$] & $-0.4$ [$-1.3$, $0.4$] & $+0.7$ [$-1.0$, $2.5$] \\
+250 & $+0.1$ [$-0.0$, $0.3$] & $+0.3$ [$-0.3$, $1.0$] & $+1.1$ [$-0.9$, $3.3$] \\
+500 & $0.0$ ($\lambda{=}0$) & $+0.0$ [$-0.2$, $0.3$] & $+4.0$ [$+1.8$, $6.3$] \\
+1000 & $0.0$ ($\lambda{=}0$) & $0.0$ & $+2.4$ [$+0.8$, $4.0$] \\
+\bottomrule
+\end{tabular}}
+\caption{Ablations. Columns 2--3: F1 difference between logistic+MMR and the ablated variant (positive = component helps). Column 4: LLM-free diagnostic selecting from each reader's full sentence pool; difference in full-support retention (points) between the learned scorer and cosine.}
+\label{tab:abl}
+\end{table}
+
+Table~\ref{tab:abl} isolates the two components of the proposed selector. \textbf{Redundancy reduction has no measurable effect.} Tuning selects $\lambda=0$ at 100, 500, 1,000 and 2,000 tokens, where the ablation is therefore identical to the full method by construction; at 175 and 250 tokens ($\lambda=0.1$ and $0.05$) the effect is at most 0.2 points with confidence intervals that include zero. Full-support retention varies by less than one point over $\lambda\in[0,1.5]$ on both the tuning and the development set. Readers forward only a few sentences, which rarely repeat each other; penalizing similarity mostly evicts a document's second sentence, which in multi-hop questions is usually a needed fact rather than a duplicate.
+
+\textbf{Learned relevance brings no reliable gain after an LLM reader.} Replacing the learned scorer with cosine changes F1 by $-0.4$ to $+0.3$ points, never significantly. To test whether this is a property of the scorer or of the setting, we ran an LLM-free diagnostic in which each reader's message is selected directly from its full pool of about 20 sentences. There the learned scorer improves full-support retention over cosine by 4.0 points at 500 tokens and 2.4 points at 1,000 tokens. The scorer's advantage is real, but an LLM reader has already removed the distractors on which cosine makes its mistakes.
+
+\subsection{Do summaries keep the facts?}
+\label{sec:audit}
+
+\begin{table}[t]
+\centering
+\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{rcccc}
+\toprule
+& \multicolumn{2}{c}{Recall} & \multicolumn{2}{c}{Full support} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$B$ & Cited & Judged (rel./strict) & Cited & Judged (rel./strict) \\
+\midrule
+100 & 80.5 & 80.8 / 19.3 & 59.3 & 61.5 / \phantom{0}4.7 \\
+175 & 87.5 & 84.3 / 42.5 & 71.3 & 67.7 / 18.9 \\
+250 & 89.3 & 86.0 / 58.2 & 74.3 & 69.7 / 34.2 \\
+500 & 91.0 & 86.6 / 78.5 & 77.8 & 72.0 / 60.0 \\
+\bottomrule
+\end{tabular}}
+\caption{Fact retention in summaries (seed 0, 1,000 questions). \emph{Cited}: based on cited source ids. \emph{Judged}: DeepSeek V4 Pro judges whether the question-relevant content (rel.) or all key content of the sentence (strict) is preserved.}
+\label{tab:audit}
+\end{table}
+
+Cited ids only establish provenance. We therefore asked a stronger model than the summarizer, DeepSeek V4 Pro, to judge every seed-0 summary (5,976 judgments) under two criteria: whether the \emph{question-relevant} information of each gold sentence is preserved (primary), and whether \emph{all} key entities, dates and numbers of the sentence are preserved (strict; judged in thinking mode, with 4\% of judgments cut off by the reasoning limit and counted as failures). To calibrate the judge, we also applied it to extractive messages, where a kept sentence is verbatim and the truth is known: on 219 facts it had a 1.9\% false-negative rate, and it agreed with the same-model judge on 97.3\% of summary facts (Cohen's $\kappa=0.77$).
+
+Table~\ref{tab:audit} shows that summaries keep the question-relevant part of the gold facts about as often as their citations claim (citations overstate this by at most six points), but discard most incidental content at tight budgets: at 100 tokens only 19\% of gold sentences survive in full. Summarization succeeds because it compresses \emph{within} sentences and keeps the clause the question needs, whereas extractive selectors must drop whole sentences.
+
+\subsection{Which omissions cause failures? (RQ4)}
+\label{sec:rq4}
+
+\begin{table}[t]
+\centering
+\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llrr}
+\toprule
+Type & Incomplete after compression & $n$ & Fail \\
+\midrule
+Bridge & nothing & 40,336 & 0.9\% \\
+Bridge & answer-bearing (2nd hop) doc & 9,408 & 22.6\% \\
+Bridge & bridge-entity (1st hop) doc & 7,566 & 3.0\% \\
+Bridge & both gold docs & 8,432 & 34.0\% \\
+Comp. & nothing & 12,753 & 0.5\% \\
+Comp. & one entity's attribute & 4,667 & 6.7\% \\
+Comp. & both entities & 1,588 & 10.7\% \\
+\bottomrule
+\end{tabular}}
+\caption{Failure rate (F1 $<0.5$) among compressed conditions whose uncapped counterpart was answered correctly, by which gold evidence was incomplete.}
+\label{tab:fail}
+\end{table}
+
+\paragraph{The second hop matters most.} Table~\ref{tab:fail} restricts attention to compressed conditions whose uncapped counterpart was answered correctly. Losing the answer-bearing document of a bridge question leads to failure 22.6\% of the time, whereas losing only the bridge-entity document leads to failure just 3.0\% of the time: the model can often supply the intermediate entity from its own knowledge, consistent with the closed-book score and with known HotpotQA shortcuts \citep{min2019compositional}. Typical failures are a wrong final hop (``Hanford Nuclear Reservation'' instead of ``Hanford Site''), answering with the bridge entity instead of its attribute (a judge's name instead of a birth date), flipped comparisons when one entity's value was dropped, and plausible but wrong recalls when the bridge fact was missing (``Robert Menzies'' instead of ``Harold Holt'').
+
+\paragraph{Split versus co-located support.} In random partitions the two gold paragraphs fall to different readers in 54.5\% of runs. Without a budget this makes little difference (77.4 vs.\ 78.1 F1), although extraction is slightly worse when support is split (76.6\% vs.\ 79.6\% of questions keep full support), because each reader sees only half of the reasoning chain. In a paired diagnostic that forces both gold paragraphs to one reader or to different readers for the same questions, split support does better under tight budgets (logistic+MMR at 175 tokens: $+3.8$ F1 [$+1.8$, $+5.9$], $+23$ points of full support). This is a consequence of giving each reader exactly half of the budget, not an intrinsic advantage of splitting evidence: when one reader holds the whole chain it must fit both hops into $B/2$ while the other reader's half is spent on distractors. Allocating the budget across readers according to relevance is a natural next step that we did not test.
+
+\subsection{Conclusion and limitations}
+In a fixed multi-agent QA pipeline, LLM readers already act as strong compressors, so message budgets matter only below about 500 tokens. In that regime, question-focused summarization preserves nearly all evidence-attributable accuracy but costs more end to end, relevance ranking clearly beats truncation, and a learned relevance scorer with MMR adds nothing over cosine similarity once an LLM reader has filtered the evidence. Compression is harmful mainly when it removes the answer-bearing second-hop fact.
+
+The study has clear limitations. It uses one dataset, one LLM family, one encoder and one prompt set; all development questions are ``hard''; the fact-retention audit relies on LLM judges rather than human annotators, which a stronger judge and calibration mitigate but do not remove; the bridge-hop heuristic assigns the answer document only when exactly one gold paragraph contains the answer string; and costs reflect one provider's list prices.
+
+\section{Code and Data}
+\label{sec:code}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \textbf{Code}: \repourl. The repository contains the full pipeline, analysis scripts, all result tables and figures, and a cache of every LLM response (keyed by request hash), so all numbers can be reproduced without API calls.
+\item \textbf{Data}: HotpotQA is publicly available, so no separate copy is hosted. We use the official distractor-setting release \url{https://hotpotqa.github.io/}, via its Hugging Face mirror \url{https://huggingface.co/datasets/hotpotqa/hotpot_qa} (subset \texttt{distractor}). The 1,000 development question ids, the training and tuning ids, and the seeded partitions are generated deterministically by the code (\texttt{splits.json} is included).
+\end{itemize}
+
+\bibliography{refs}
+
+\end{document}

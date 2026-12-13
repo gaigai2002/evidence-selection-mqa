@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+data/
+work/emb_*.npz
+work/llm_cache.jsonl
+work/*.log
+.deepseek_key
+.env
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out

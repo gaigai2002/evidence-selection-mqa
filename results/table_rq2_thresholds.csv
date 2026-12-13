@@ -1,0 +1,19 @@
+subset,method,smallest_budget_point_within_1F1,smallest_budget_CI_lower_within_1F1,smallest_proposal_budget_point
+all types,trunc,500,500,500
+all types,cos,500,500,500
+all types,summ,100,250,250
+all types,lr_mmr,500,500,500
+all types,lr,500,500,500
+all types,cos_mmr,500,500,500
+bridge,trunc,500,500,500
+bridge,cos,500,500,500
+bridge,summ,175,250,250
+bridge,lr_mmr,500,500,500
+bridge,lr,500,500,500
+bridge,cos_mmr,500,500,500
+comparison,trunc,500,500,500
+comparison,cos,250,500,250
+comparison,summ,100,100,250
+comparison,lr_mmr,250,500,250
+comparison,lr,250,500,250
+comparison,cos_mmr,250,500,250
